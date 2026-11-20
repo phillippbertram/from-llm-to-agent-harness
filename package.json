@@ -1,0 +1,24 @@
+{
+  "name": "ai-agent-fundamentals",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Code for the blog series \"AI agent fundamentals\" on phillipp.io",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "step:01": "node --env-file-if-exists=.env 01-completion/index.ts",
+    "step:02": "node --env-file-if-exists=.env 02-prompt/index.ts",
+    "step:03": "node --env-file-if-exists=.env 03-context/index.ts",
+    "step:04": "node --env-file-if-exists=.env 04-tool-loop/index.ts",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "openai": "^7.60.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "typescript": "^7.0.2"
+  }
+}
