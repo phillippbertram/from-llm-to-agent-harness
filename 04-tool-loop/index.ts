@@ -1,12 +1,13 @@
 import type { ResponseInputItem } from 'openai/resources/responses/responses';
 import { client, model, question } from '../shared/setup.ts';
 import { instructions } from '../shared/instructions.ts';
-import { projects } from '../shared/portfolio.ts';
+import { orders, policies } from '../shared/shop.ts';
 import { runTool, tools } from './tools.ts';
 
-// Only an index goes into the context. Details come through a tool.
-const index = projects.map((p) => `- ${p.id}: ${p.title}`).join('\n');
-const system = `${instructions}\n\nProjects:\n${index}`;
+// Only the policies and an index of Ada's orders go into the context. Details come through tools.
+const index = orders.map((order) => `- ${order.id}, placed on ${order.placedOn}`).join('\n');
+const context = `Shop policies:\n${policies.join('\n')}\n\nOrders of the customer, Ada:\n${index}`;
+const system = `${instructions}\n\n${context}`;
 const MAX_TURNS = 5;
 
 const input: ResponseInputItem[] = [{ role: 'user', content: question }];

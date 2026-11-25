@@ -1,13 +1,13 @@
 import type { FunctionTool } from 'openai/resources/responses/responses';
-import { findProject, projects } from '../shared/portfolio.ts';
+import { findOrder, findShipment, orders } from '../shared/shop.ts';
 
-const ids = projects.map((project) => project.id);
+const ids = orders.map((order) => order.id);
 
 export const tools: FunctionTool[] = [
   {
     type: 'function',
-    name: 'getProjectDetails',
-    description: 'Returns years, role, summary and technologies of one project.',
+    name: 'getOrder',
+    description: 'Returns status, items, total and (once shipped) the tracking id of one order.',
     parameters: {
       type: 'object',
       properties: { id: { type: 'string', enum: ids } },
@@ -18,12 +18,14 @@ export const tools: FunctionTool[] = [
   },
   {
     type: 'function',
-    name: 'showProjects',
-    description: 'Shows project cards below the answer. Use it when the answer mentions projects.',
+    name: 'trackShipment',
+    description: 'Returns the last scan and the expected delivery date of one shipment.',
     parameters: {
       type: 'object',
-      properties: { ids: { type: 'array', items: { type: 'string', enum: ids } } },
-      required: ['ids'],
+      properties: {
+        trackingId: { type: 'string', description: 'The tracking id of a shipped order.' },
+      },
+      required: ['trackingId'],
       additionalProperties: false,
     },
     strict: true,
@@ -31,18 +33,13 @@ export const tools: FunctionTool[] = [
 ];
 
 // The model only asks for a tool. Running it is up to our code.
-export function runTool(name: string, args: { id?: string; ids?: string[] }) {
-  if (name === 'getProjectDetails') {
-    return findProject(args.id ?? '') ?? { error: `Unknown project: ${args.id}` };
+export function runTool(name: string, args: { id?: string; trackingId?: string }) {
+  if (name === 'getOrder') {
+    return findOrder(args.id ?? '') ?? { error: `Unknown order: ${args.id}` };
   }
-  if (name === 'showProjects') {
-    for (const project of (args.ids ?? []).map(findProject)) {
-      if (!project) continue;
-      console.log(`\n┌ ${project.title}`);
-      console.log(`│ ${project.years} · ${project.role}`);
-      console.log(`└ ${project.technologies.join(', ')}`);
-    }
-    return { shown: args.ids };
+  if (name === 'trackShipment') {
+    const shipment = findShipment(args.trackingId ?? '');
+    return shipment ?? { error: `Unknown tracking id: ${args.trackingId}` };
   }
   return { error: `Unknown tool: ${name}` };
 }
