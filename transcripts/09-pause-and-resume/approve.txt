@@ -2,4 +2,4 @@ approved: cancelOrder
        ← {"cancelled":true,"id":"A-1077"}
 turn 4 → answer
 
-done: No. Order A-1077 had not shipped yet, so it could still be cancelled free of charge.
+done: No, order A-1077 had not shipped yet. It is now cancelled, free of charge.

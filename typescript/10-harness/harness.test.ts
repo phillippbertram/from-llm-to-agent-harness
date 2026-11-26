@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { newRun, run, type Harness, type Reply, type RunState } from './harness.ts';
-import { answer, call, scenarios, scriptedModel } from './script.ts';
+import { newRun, run, type Harness, type RunState } from './harness.ts';
+import { answer, call, scenarios, scriptedModel, type Step } from './script.ts';
 import { tools } from './tools.ts';
 
 // Offline tests: a scripted model drives the real harness. No API key, no cost.
-const harness = (script: Reply[]): Harness => ({
+const harness = (script: Step[]): Harness => ({
   instructions: '',
   model: scriptedModel(script),
   tools,
@@ -71,6 +71,7 @@ test('scenario cancel: a pause before the action, and the end after a yes', asyn
   assert.equal(state.status, 'done');
   assert.equal(state.turns, 4);
   assert.deepEqual(results(state)[2], { cancelled: true, id: 'A-1077' });
+  assert.match(state.end ?? '', /now cancelled/);
 });
 
 test('a no goes back to the model as a result and does not count as a failure', async () => {
@@ -81,6 +82,7 @@ test('a no goes back to the model as a result and does not count as a failure', 
   assert.equal(state.status, 'done');
   assert.equal(results(state)[2].declined, true);
   assert.equal(state.errorsInARow, 0);
+  assert.match(state.end ?? '', /not approved/);
 });
 
 test('a paused run continues from its saved JSON in a fresh harness', async () => {

@@ -1,13 +1,17 @@
-import type { Model, Reply } from './harness.ts';
+import type { Item, Model, Reply } from './harness.ts';
 
-// A fake model: it ignores what it is sent and plays back one reply per turn.
+// One step of a script: a fixed reply, or a reply picked from the history so far.
+export type Step = Reply | ((history: Item[]) => Reply);
+
+// A fake model: it plays back one reply per turn and does not think. A step can look at the
+// history, so the script can react to a yes or a no from a person.
 // Useless for testing a model, good for testing the harness, offline and for free.
-export function scriptedModel(script: Reply[]): Model {
+export function scriptedModel(script: Step[]): Model {
   return async (_instructions, history) => {
     const turn = history.filter((item) => item.type === 'reply').length;
-    const reply = script[turn];
-    if (!reply) throw new Error(`The script has no reply for turn ${turn + 1}.`);
-    return reply;
+    const step = script[turn];
+    if (!step) throw new Error(`The script has no reply for turn ${turn + 1}.`);
+    return typeof step === 'function' ? step(history) : step;
   };
 }
 
@@ -20,11 +24,15 @@ export const call = (turn: number, name: string, args: string, tokens?: number):
 });
 export const answer = (text: string): Reply => ({ text, calls: [] });
 
+// Did a person say no to an action? The harness sends that back as a result with "declined".
+const declined = (history: Item[]) =>
+  history.some((item) => item.type === 'result' && item.output.includes('"declined":true'));
+
 // Arguments a tool cannot use: a number instead of a string, a wrong key, broken JSON.
 const bad = ['{"id":1042}', '{"orderId":"A-1042"}', '{"id":"A-1042"'];
 
 // One script per scenario. `--offline` plays "cancel", `--scenario <name>` another.
-export const scenarios: Record<string, Reply[]> = {
+export const scenarios: Record<string, Step[]> = {
   // The route the question needs: the order, then its shipment, then the answer.
   lookup: [
     call(1, 'getOrder', '{"id":"A-1042"}'),
@@ -63,13 +71,18 @@ export const scenarios: Record<string, Reply[]> = {
     answer('You have three orders: one delivered, one on its way and one still being prepared.'),
   ],
 
-  // A wrong guess, a lookup, an action, an answer. A script cannot react to the approval,
-  // so the answer is worded to be true after a yes and after a no.
+  // A wrong guess, a lookup, an action, an answer. The answer depends on the person's decision.
   cancel: [
     call(1, 'getOrder', '{"id":"1077"}'),
     call(2, 'getOrder', '{"id":"A-1077"}'),
     call(3, 'cancelOrder', '{"id":"A-1077"}'),
-    answer('No. Order A-1077 had not shipped yet, so it could still be cancelled free of charge.'),
+    (history) =>
+      declined(history)
+        ? answer(
+            'Your order A-1077 has not shipped yet, but I could not cancel it: the cancellation ' +
+              'was not approved. I can pass your request on to the support team.',
+          )
+        : answer('No, order A-1077 had not shipped yet. It is now cancelled, free of charge.'),
   ],
 
   // The model tries to cancel an order that has already shipped.

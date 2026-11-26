@@ -50,7 +50,7 @@
   ~ index.ts  +15 -5
   = instructions.ts
   = provider.ts
-  ~ script.ts  +20 -1
+  ~ script.ts  +40 -8
   = setup.ts
   = shop.ts
   ~ tools.ts  +26 -0

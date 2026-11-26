@@ -8,4 +8,4 @@ Run cancelOrder({"id":"A-1077"})? [y/N] n
        ← {"declined":true,"note":"The user did not approve this action."}
 turn 4 → answer
 
-done: No. Order A-1077 had not shipped yet, so it could still be cancelled free of charge.
+done: Your order A-1077 has not shipped yet, but I could not cancel it: the cancellation was not approved. I can pass your request on to the support team.
