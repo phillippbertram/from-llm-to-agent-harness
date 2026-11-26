@@ -1,0 +1,5 @@
+turn 1 → cancelOrder({"id":"A-1042"})
+       ← {"error":"Order A-1042 has the status \"shipped\" and cannot be cancelled."}
+turn 2 → answer
+
+done: Order A-1042 has already shipped, so it can no longer be cancelled. You can return it within 30 days of delivery.

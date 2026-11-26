@@ -1,0 +1,80 @@
+01-first-call
+  + index.ts
+  + setup.ts
+02-context
+  ~ index.ts  +16 -3
+  + instructions.ts
+  = setup.ts
+  + shop.ts
+03-tools
+  ~ index.ts  +46 -20
+  ~ instructions.ts  +15 -1
+  = setup.ts
+  = shop.ts
+  + tools.ts
+04-loop
+  ~ index.ts  +30 -32
+  = instructions.ts
+  = setup.ts
+  = shop.ts
+  = tools.ts
+05-scripted-model
+  + harness.ts
+  ~ index.ts  +21 -48
+  = instructions.ts
+  + provider.ts
+  + script.ts
+  = setup.ts
+  = shop.ts
+  = tools.ts
+06-tool-errors
+  ~ harness.ts  +20 -4
+  = index.ts
+  = instructions.ts
+  = provider.ts
+  ~ script.ts  +11 -0
+  = setup.ts
+  = shop.ts
+  ~ tools.ts  +41 -12
+07-limits
+  ~ harness.ts  +56 -19
+  ~ index.ts  +3 -3
+  = instructions.ts
+  = provider.ts
+  ~ script.ts  +16 -1
+  = setup.ts
+  = shop.ts
+  = tools.ts
+08-approval
+  ~ harness.ts  +13 -3
+  ~ index.ts  +15 -5
+  = instructions.ts
+  = provider.ts
+  ~ script.ts  +20 -1
+  = setup.ts
+  = shop.ts
+  ~ tools.ts  +26 -0
+09-pause-and-resume
+  + .gitignore
+  ~ harness.ts  +42 -15
+  ~ index.ts  +28 -12
+  = instructions.ts
+  = provider.ts
+  = script.ts
+  = setup.ts
+  = shop.ts
+  + store.ts
+  = tools.ts
+10-harness
+  = .gitignore
+  + eval.ts
+  + harness.test.ts
+  = harness.ts
+  = index.ts
+  = instructions.ts
+  = provider.ts
+  = script.ts
+  = setup.ts
+  = shop.ts
+  = store.ts
+  = tools.ts

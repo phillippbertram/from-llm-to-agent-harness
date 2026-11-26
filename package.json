@@ -1,36 +1,44 @@
 {
-  "name": "ai-agent-fundamentals",
-  "version": "0.1.0",
+  "name": "from-llm-to-agent-harness",
+  "version": "0.2.0",
   "private": true,
-  "description": "Code for the blog series \"AI agent fundamentals\" on phillipp.io",
+  "description": "Companion code for a hands-on blog series: from one LLM call to a small agent harness, one finished folder per chapter",
   "type": "module",
   "engines": {
     "node": ">=24"
   },
   "scripts": {
-    "step:00": "node --env-file-if-exists=.env 00-knowledge/index.ts",
-    "step:01": "node --env-file-if-exists=.env 01-completion/index.ts",
-    "step:02": "node --env-file-if-exists=.env 02-prompt/index.ts",
-    "step:03": "node --env-file-if-exists=.env 03-context/index.ts",
-    "step:04": "node --env-file-if-exists=.env 04-tool-loop/index.ts",
-    "step:05": "node --env-file-if-exists=.env 05-workflow-vs-agent/index.ts",
-    "step:06": "node --env-file-if-exists=.env 06-structured-output/index.ts",
-    "step:07": "node --env-file-if-exists=.env 07-approval/index.ts",
-    "step:08": "node --env-file-if-exists=.env 08-background-run/index.ts",
-    "step:08:review": "node --env-file-if-exists=.env 08-background-run/review.ts",
-    "harness": "node --env-file-if-exists=.env harness/index.ts",
-    "harness:offline": "node harness/index.ts --offline",
-    "harness:endless": "node harness/index.ts --offline --scenario endless",
-    "harness:bad-arguments": "node harness/index.ts --offline --scenario bad-arguments",
-    "test:harness": "node --test harness/harness.test.ts",
-    "record": "node --env-file-if-exists=.env record.ts",
-    "typecheck": "tsc"
+    "ch01": "node --env-file-if-exists=.env typescript/01-first-call/index.ts",
+    "ch02": "node --env-file-if-exists=.env typescript/02-context/index.ts",
+    "ch03": "node --env-file-if-exists=.env typescript/03-tools/index.ts",
+    "ch04": "node --env-file-if-exists=.env typescript/04-loop/index.ts",
+    "ch05": "node --env-file-if-exists=.env typescript/05-scripted-model/index.ts",
+    "ch06": "node --env-file-if-exists=.env typescript/06-tool-errors/index.ts",
+    "ch07": "node --env-file-if-exists=.env typescript/07-limits/index.ts",
+    "ch08": "node --env-file-if-exists=.env typescript/08-approval/index.ts",
+    "ch09": "node --env-file-if-exists=.env typescript/09-pause-and-resume/index.ts",
+    "ch10": "node --env-file-if-exists=.env typescript/10-harness/index.ts",
+    "eval": "node --env-file-if-exists=.env typescript/10-harness/eval.ts",
+    "extra:cutoff": "node --env-file-if-exists=.env extras/knowledge-cutoff/index.ts",
+    "extra:chat": "node --env-file-if-exists=.env extras/conversation/index.ts",
+    "extra:sdk": "node --env-file-if-exists=.env extras/with-an-sdk/index.ts",
+    "extra:workflow": "node --env-file-if-exists=.env extras/workflow-vs-agent/index.ts",
+    "test": "node --test typescript/10-harness/harness.test.ts",
+    "typecheck": "tsc",
+    "check:chapters": "node scripts/check-chapters.ts",
+    "check:runs": "node scripts/check-runs.ts",
+    "check": "pnpm typecheck && pnpm check:chapters && pnpm check:runs && pnpm test",
+    "propagate": "node scripts/propagate.ts",
+    "record": "node --env-file-if-exists=.env scripts/record.ts"
   },
   "dependencies": {
-    "openai": "^7.60.0"
+    "@openai/agents": "^0.21.0",
+    "openai": "^7.60.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^24.19.2",
     "typescript": "^7.0.2"
-  }
+  },
+  "license": "MIT"
 }

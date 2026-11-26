@@ -1,97 +1,96 @@
-# AI agent fundamentals
+# From LLM to agent harness
 
-Code for the blog series [AI agent fundamentals](https://phillipp.io/en/blog/series/ai-agent-fundamentals) on phillipp.io. Every step is a small TypeScript file without an agent framework, so you can see what actually happens between your code and the model.
+Companion code for a hands-on blog series on [phillippbertram.de](https://www.phillippbertram.de/en/blog/series/from-llm-to-agent-harness). It starts with one call to a language model and ends with a small agent harness, in ten short chapters after a short history. The chapters are plain TypeScript without an agent framework, so you can see what happens between your code and the model.
+
+The series is still being written. An article link works once its chapter is published.
+
+## One folder per chapter
+
+Every chapter has its own folder with a finished, runnable state. A folder is a full copy of the one before it plus that chapter's changes, so you can open any chapter without reading the others, and the difference between two folders is exactly what a chapter adds:
+
+```bash
+diff -ru typescript/06-tool-errors typescript/07-limits
+```
+
+[`typescript/10-harness`](typescript/10-harness) is the finished harness.
+
+The series opens with a prologue without code, [From machine learning to agents](https://www.phillippbertram.de/en/blog/from-machine-learning-to-agents), as chapter 0, and closes with a chapter without code, [Where agents stand, and what comes next](https://www.phillippbertram.de/en/blog/where-agents-stand-and-what-comes-next). Chapter N always belongs to folder N.
+
+| Chapter | Article                                                                                                                    | Folder                                                  | Run         | API key |
+| ------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- | ----------- | ------- |
+| 1       | [One call, one answer](https://www.phillippbertram.de/en/blog/one-llm-call-one-answer)                                     | [`01-first-call`](typescript/01-first-call)             | `pnpm ch01` | yes     |
+| 2       | [Instructions and context](https://www.phillippbertram.de/en/blog/instructions-and-context)                                | [`02-context`](typescript/02-context)                   | `pnpm ch02` | yes     |
+| 3       | [Tools: the model asks, your code runs](https://www.phillippbertram.de/en/blog/tool-calling-the-model-asks-your-code-runs) | [`03-tools`](typescript/03-tools)                       | `pnpm ch03` | yes     |
+| 4       | [The loop: now it is an agent](https://www.phillippbertram.de/en/blog/the-agent-loop)                                      | [`04-loop`](typescript/04-loop)                         | `pnpm ch04` | yes     |
+| 5       | [A script plays the model](https://www.phillippbertram.de/en/blog/a-script-plays-the-model)                                | [`05-scripted-model`](typescript/05-scripted-model)     | `pnpm ch05` | no      |
+| 6       | [Errors go back to the model](https://www.phillippbertram.de/en/blog/tool-errors-go-back-to-the-model)                     | [`06-tool-errors`](typescript/06-tool-errors)           | `pnpm ch06` | no      |
+| 7       | [Know when to stop](https://www.phillippbertram.de/en/blog/agent-limits-know-when-to-stop)                                 | [`07-limits`](typescript/07-limits)                     | `pnpm ch07` | no      |
+| 8       | [Actions wait for a yes](https://www.phillippbertram.de/en/blog/agent-actions-wait-for-approval)                           | [`08-approval`](typescript/08-approval)                 | `pnpm ch08` | no      |
+| 9       | [Pause and resume](https://www.phillippbertram.de/en/blog/pause-and-resume-an-agent-run)                                   | [`09-pause-and-resume`](typescript/09-pause-and-resume) | `pnpm ch09` | no      |
+| 10      | [The finished harness](https://www.phillippbertram.de/en/blog/the-finished-agent-harness)                                  | [`10-harness`](typescript/10-harness)                   | `pnpm ch10` | no      |
 
 ## The example
 
-A small online shop sells coffee, and an assistant answers the questions of its customers. The customer in every step is Ada, who is logged in, so the assistant may read her three orders: one delivered, one shipped and one still processing. The shop, the orders and the policies are made up and live in [`shared/shop.ts`](shared/shop.ts).
+A small online shop sells coffee, and an assistant answers the questions of its customers. The customer in every chapter is Ada, who is logged in, so the assistant may read her three orders: one delivered, one shipped and one still processing. The shop, the orders and the policies are made up and live in `shop.ts`.
+
+Chapters 1 to 7 answer the same question, so the differences stay visible: "My order A-1042 has not arrived yet. Where is it, and can I still cancel it?" From chapter 8 on, the assistant can act: "Has my order A-1077 shipped yet? If not, please cancel it."
 
 ## Setup
 
-You need Node.js 24 or newer (it runs TypeScript files directly), pnpm and an OpenAI API key.
+You need Node.js 24 or newer (it runs TypeScript files directly) and pnpm.
 
 ```bash
 pnpm install
-cp .env.example .env   # then add your OPENAI_API_KEY
 ```
 
-The code uses the `openai` package (`^7.60.0` in [`package.json`](package.json)) and its Responses API. The default model is `gpt-5.2`, set in [`shared/setup.ts`](shared/setup.ts). Set `MODEL` in `.env` to try another one. Answers differ from run to run.
-
-Shared pieces live in [`shared/`](shared): the client, the model and the default question, the instructions, and the sample data of the shop.
-
-## Part 1: Why a language model is not an agent yet
-
-| Step                                  | Run            | What it shows                                                                                          |
-| ------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------ |
-| [00-knowledge](00-knowledge/index.ts) | `pnpm step:00` | The same question twice: once from the model's training alone, once with the built-in web search tool. |
-
-## Part 2: From a single LLM call to an agent
-
-All four steps answer the same question, so the differences stay visible: "My order A-1042 has not arrived yet. Where is it, and can I still cancel it?" Pass your own question as an argument if you like: `pnpm step:03 "Can I still cancel order A-1077?"`.
-
-| Step                                    | Run            | What changes                                                                                                                                                  |
-| --------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [01-completion](01-completion/index.ts) | `pnpm step:01` | One request, one answer. The model has never seen Ada's orders.                                                                                               |
-| [02-prompt](02-prompt/index.ts)         | `pnpm step:02` | Instructions set role, tone and limits. Still no facts.                                                                                                       |
-| [03-context](03-context/index.ts)       | `pnpm step:03` | The orders, the shipment and the policies go into the request as plain text.                                                                                  |
-| [04-tool-loop](04-tool-loop/index.ts)   | `pnpm step:04` | Only the policies and a list of order ids go in. Details come through two tools, `getOrder` and `trackShipment`, in a loop that runs until the model answers. |
-
-The tracking id is only in the result of `getOrder`, so tracking the shipment takes two lookups in a row.
-
-## Part 3: What makes an agent, and when a workflow is enough
-
-| Step                                                  | Run            | What changes                                                                                                                                    |
-| ----------------------------------------------------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| [05-workflow-vs-agent](05-workflow-vs-agent/index.ts) | `pnpm step:05` | The same question twice: once our code decides the steps (workflow), once the model decides (agent). Both print how many model calls they made. |
-
-## Part 4: From contextual chat to proactive agents
-
-| Step                                                  | Run                                        | What changes                                                                                                                       |
-| ----------------------------------------------------- | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
-| [06-structured-output](06-structured-output/index.ts) | `pnpm step:06`                             | Text in, data out: one call turns a customer email into a support ticket that follows a JSON schema.                               |
-| [07-approval](07-approval/index.ts)                   | `pnpm step:07`                             | `getOrder` reads, `cancelOrder` acts. The action waits for a yes in the terminal before it runs. In this demo it only prints.      |
-| [08-background-run](08-background-run/index.ts)       | `pnpm step:08`, then `pnpm step:08:review` | Nobody watches the run over three customer emails. Actions go into a queue file, and a person decides later in a separate command. |
-
-## Part 5: The agent harness: what makes agents reliable
-
-This part shows what a harness does when a run goes wrong. It uses the harness from part 6 with a scripted model, so every command works without an API key and prints the same log every time. Each scenario is a short script in [`harness/scripted-model.ts`](harness/scripted-model.ts).
-
-| Run                                            | What it shows                                                                                                                                                                  |
-| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `pnpm harness:offline`                         | The scenario `demo`: a wrong order id, a tool error that lists the valid ids, the lookup, then a pause, because `cancelOrder` needs approval. The run is saved as a JSON file. |
-| `pnpm harness:offline --resume <id> --approve` | Continues the saved run in a new process. With `--reject` instead, the no goes back to the model as a tool result.                                                             |
-| `pnpm harness:endless`                         | The scripted model keeps asking for a tool and never answers. The run stops at the turn limit.                                                                                 |
-| `pnpm harness:bad-arguments`                   | Three tool calls in a row fail because of their arguments. The run gives up.                                                                                                   |
-
-The last two are short for `pnpm harness:offline --scenario endless` and `pnpm harness:offline --scenario bad-arguments`.
-
-## Part 6: Building a minimal agent harness
-
-| Folder              | Run                    | What it shows                                                                                                  |
-| ------------------- | ---------------------- | -------------------------------------------------------------------------------------------------------------- |
-| [harness](harness/) | `pnpm harness:offline` | The harness with a scripted model: a loop with limits, tools that check their arguments, a pause for approval. |
-|                     | `pnpm harness`         | The same harness with the OpenAI model.                                                                        |
-|                     | `pnpm test:harness`    | Tests for the loop, tool errors, approval and every scenario, without a key.                                   |
-
-The tools are `getOrder` and `cancelOrder`. The default question is "Has my order A-1077 shipped yet? If not, please cancel it."
-
-## Without an API key
+Chapters 5 to 10 run offline, because a script can play the model:
 
 ```bash
-pnpm harness:offline                            # scenario demo, pauses for approval
-pnpm harness:offline --resume <id> --approve    # or --reject
-pnpm harness:endless
-pnpm harness:bad-arguments
-pnpm test:harness
-pnpm typecheck
+pnpm ch07 --scenario endless
 ```
 
-## Recording real runs
+Chapters 1 to 4 and every run with the real model need an OpenAI API key:
 
 ```bash
-pnpm record
+cp .env.example .env
 ```
 
-This runs every step that calls the OpenAI API, one after another: steps 00 to 08, the review of step 08 and the harness with the real model. It answers every approval prompt with `y` and writes everything the commands printed to `runs/<date>.md`, one section per command with the model and the date. A step that fails is recorded with its error, and the next one still runs.
+Then add your `OPENAI_API_KEY` to `.env`. The code uses the `openai` package (`^7.60.0`) and its Responses API. The default model is `gpt-5.2`; set `MODEL` in `.env` to try another one. Answers differ from run to run.
 
-The recorder makes real requests with your API key. It empties the queue of step 08 before it starts, and a second recording on the same day replaces the file.
+## Extras
+
+Demos that the articles mention but that are not steps on the way to the harness:
+
+| Folder                                                 | Run                   | What it shows                                                                                           |
+| ------------------------------------------------------ | --------------------- | ------------------------------------------------------------------------------------------------------- |
+| [`extras/knowledge-cutoff`](extras/knowledge-cutoff)   | `pnpm extra:cutoff`   | The same question twice: from the model's training alone, and with the built-in web search tool.        |
+| [`extras/conversation`](extras/conversation)           | `pnpm extra:chat`     | A follow-up question with and without the earlier messages: a model keeps nothing between two requests. |
+| [`extras/workflow-vs-agent`](extras/workflow-vs-agent) | `pnpm extra:workflow` | The same task twice: once the code decides the steps (workflow), once the model decides (agent).        |
+| [`extras/with-an-sdk`](extras/with-an-sdk)             | `pnpm extra:sdk`      | The assistant of chapter 10 again with the OpenAI Agents SDK, to see what such a library takes over.    |
+
+All of them need an API key. The web search is billed per call. `extras/with-an-sdk` is the only code here that uses an agent library (`@openai/agents`, with `zod` for its schemas).
+
+## Keeping the chapters honest
+
+Ten copies of the same files drift apart easily. Three scripts prevent that, and `pnpm check` runs all of it without an API key:
+
+| Command                 | What it does                                                                                                                                                                             |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm check:chapters`   | Compares every chapter with the one before it and fails when the result differs from [`chapters.lock`](chapters.lock). A fix that was not carried into the later chapters shows up here. |
+| `pnpm propagate <file>` | Carries the uncommitted change of one chapter file into the same file of every later chapter, and stops where it does not fit.                                                           |
+| `pnpm check:runs`       | Replays every offline run of every chapter and compares the output with [`transcripts/`](transcripts). The terminal blocks in the articles are these files.                              |
+| `pnpm test`             | The tests of the finished harness.                                                                                                                                                       |
+| `pnpm eval --offline`   | The eval of chapter 10 with the scripted model. Without `--offline` it asks the real model.                                                                                              |
+| `pnpm typecheck`        | TypeScript over all chapters.                                                                                                                                                            |
+
+After an intended change, `pnpm check:chapters --write` and `pnpm check:runs --write` update the lock and the transcripts.
+
+`pnpm record` runs every command that calls the API and writes what it printed to `recordings/<date>.md`. These are real, billed requests. `pnpm record ch01` records only one script, here the three requests of chapter 1.
+
+## License
+
+[MIT](LICENSE)
+
+## Python
+
+The examples are TypeScript for now. A `python/` folder with the same chapter names is planned.
