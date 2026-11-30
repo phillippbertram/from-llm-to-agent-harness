@@ -2,7 +2,7 @@
 
 Companion code for the hands-on blog series [An agent walks into a coffee shop](https://www.phillippbertram.de/en/blog/series/agents-demystified) on phillippbertram.de. It starts with one call to a language model and ends with a small agent harness, in ten short chapters after a short history. The chapters are plain TypeScript without an agent framework, so you can see what happens between your code and the model.
 
-The series is still being written. An article link works once its chapter is published.
+Article titles are linked as the chapters are published.
 
 ## One folder per chapter
 
@@ -14,20 +14,20 @@ diff -ru typescript/06-tool-errors typescript/07-limits
 
 [`typescript/10-harness`](typescript/10-harness) is the finished harness.
 
-The series opens with a prologue without code, [Agent Smith doesn’t work here](https://www.phillippbertram.de/en/blog/from-machine-learning-to-agents), as chapter 0, and closes with a chapter without code, [What the SDK does for you now](https://www.phillippbertram.de/en/blog/where-agents-stand-and-what-comes-next). Chapter N always belongs to folder N.
+The series opens with a prologue without code, [Agent Smith doesn’t work here](https://www.phillippbertram.de/en/blog/from-machine-learning-to-agents), as chapter 0, and closes with a chapter without code, What the SDK does for you now. Chapter N always belongs to folder N.
 
 | Chapter | Article                                                                                                                  | Folder                                                  | Run         | API key |
 | ------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------- | ----------- | ------- |
 | 1       | [One call later, where’s my coffee?](https://www.phillippbertram.de/en/blog/one-llm-call-one-answer)                     | [`01-first-call`](typescript/01-first-call)             | `pnpm ch01` | yes     |
-| 2       | [The order number was in the prompt. The order wasn’t.](https://www.phillippbertram.de/en/blog/instructions-and-context) | [`02-context`](typescript/02-context)                   | `pnpm ch02` | yes     |
-| 3       | [Let me look that up](https://www.phillippbertram.de/en/blog/tool-calling-the-model-asks-your-code-runs)                 | [`03-tools`](typescript/03-tools)                       | `pnpm ch03` | yes     |
-| 4       | [The loop: now it is an agent](https://www.phillippbertram.de/en/blog/the-agent-loop)                                    | [`04-loop`](typescript/04-loop)                         | `pnpm ch04` | yes     |
-| 5       | [Today, a script plays the model](https://www.phillippbertram.de/en/blog/a-script-plays-the-model)                       | [`05-scripted-model`](typescript/05-scripted-model)     | `pnpm ch05` | no      |
-| 6       | [Errors go back to the model](https://www.phillippbertram.de/en/blog/tool-errors-go-back-to-the-model)                   | [`06-tool-errors`](typescript/06-tool-errors)           | `pnpm ch06` | no      |
-| 7       | [Know when to stop](https://www.phillippbertram.de/en/blog/agent-limits-know-when-to-stop)                               | [`07-limits`](typescript/07-limits)                     | `pnpm ch07` | no      |
-| 8       | [Did you mean to cancel that?](https://www.phillippbertram.de/en/blog/agent-actions-wait-for-approval)                   | [`08-approval`](typescript/08-approval)                 | `pnpm ch08` | no      |
-| 9       | [Ada can wait. The process can exit.](https://www.phillippbertram.de/en/blog/pause-and-resume-an-agent-run)              | [`09-pause-and-resume`](typescript/09-pause-and-resume) | `pnpm ch09` | no      |
-| 10      | [The finished harness](https://www.phillippbertram.de/en/blog/the-finished-agent-harness)                                | [`10-harness`](typescript/10-harness)                   | `pnpm ch10` | no      |
+| 2       | The order number was in the prompt. The order wasn’t.                                                                    | [`02-context`](typescript/02-context)                   | `pnpm ch02` | yes     |
+| 3       | Let me look that up                                                                                                      | [`03-tools`](typescript/03-tools)                       | `pnpm ch03` | yes     |
+| 4       | The loop: now it is an agent                                                                                             | [`04-loop`](typescript/04-loop)                         | `pnpm ch04` | yes     |
+| 5       | Today, a script plays the model                                                                                          | [`05-scripted-model`](typescript/05-scripted-model)     | `pnpm ch05` | no      |
+| 6       | Errors go back to the model                                                                                              | [`06-tool-errors`](typescript/06-tool-errors)           | `pnpm ch06` | no      |
+| 7       | Know when to stop                                                                                                        | [`07-limits`](typescript/07-limits)                     | `pnpm ch07` | no      |
+| 8       | Did you mean to cancel that?                                                                                             | [`08-approval`](typescript/08-approval)                 | `pnpm ch08` | no      |
+| 9       | Ada can wait. The process can exit.                                                                                      | [`09-pause-and-resume`](typescript/09-pause-and-resume) | `pnpm ch09` | no      |
+| 10      | The finished harness                                                                                                     | [`10-harness`](typescript/10-harness)                   | `pnpm ch10` | no      |
 
 ## The example
 
