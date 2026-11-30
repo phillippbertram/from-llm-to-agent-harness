@@ -1,6 +1,6 @@
-# 01 · 265 tokens later, where’s my coffee?
+# 01 · One call later, where’s my coffee?
 
-Chapter 1 of the series, article: [265 tokens later, where’s my coffee?](https://www.phillippbertram.de/en/blog/one-llm-call-one-answer).
+Chapter 1 of the series, article: [One call later, where’s my coffee?](https://www.phillippbertram.de/en/blog/one-llm-call-one-answer).
 
 One request to the model with a question and nothing else. The program also prints what the call cost in tokens. The model has never seen Ada's orders, and its knowledge ends on the day its training ended.
 
