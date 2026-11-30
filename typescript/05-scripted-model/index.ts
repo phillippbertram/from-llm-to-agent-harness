@@ -21,7 +21,7 @@ const model: Model = offline
 
 const question =
   option('--question') ??
-  'My order A-1042 has not arrived yet. Where is it, and can I still cancel it?';
+  'My order A-1042 has not arrived yet. Where is it, and when should I expect it?';
 
 const answer = await run(question, { instructions, model, tools, log: console.log });
 console.log(`\n${answer}`);

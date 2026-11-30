@@ -29,14 +29,14 @@ console.log(`Assistant: ${first.output_text}\n(${first.usage?.input_tokens} inpu
 // The model keeps nothing between two requests. A chat only continues because the application
 // sends everything said so far along again: the question, the answer and the new message.
 messages.push({ role: 'assistant', content: first.output_text });
-messages.push({ role: 'user', content: 'And can I still cancel it?' });
+messages.push({ role: 'user', content: 'And when should it arrive?' });
 const second = await ask(messages);
 console.log(
   `With the history: ${second.output_text}\n(${second.usage?.input_tokens} input tokens)\n`,
 );
 
 // The same follow-up on its own. Without the history, "it" refers to nothing.
-const alone = await ask('And can I still cancel it?');
+const alone = await ask('And when should it arrive?');
 console.log(
   `Without the history: ${alone.output_text}\n(${alone.usage?.input_tokens} input tokens)`,
 );

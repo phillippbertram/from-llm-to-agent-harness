@@ -30,7 +30,7 @@ export const scenarios: Record<string, Reply[]> = {
     call(2, 'trackShipment', '{"trackingId":"TRK-58213"}'),
     answer(
       'Your order A-1042 was shipped on 17 November and should arrive on 21 November. ' +
-        'It can no longer be cancelled, but you can return it within 30 days of delivery.',
+        'The carrier last scanned it at the regional sorting centre.',
     ),
   ],
 
@@ -41,7 +41,7 @@ export const scenarios: Record<string, Reply[]> = {
     call(3, 'trackShipment', '{"trackingId":"TRK-58213"}'),
     answer(
       'Your order A-1042 was shipped on 17 November and should arrive on 21 November. ' +
-        'It can no longer be cancelled, but you can return it within 30 days of delivery.',
+        'The carrier last scanned it at the regional sorting centre.',
     ),
   ],
 

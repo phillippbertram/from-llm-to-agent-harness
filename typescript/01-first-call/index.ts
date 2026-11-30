@@ -2,7 +2,8 @@ import { client, model } from './setup.ts';
 
 // One question goes to the model, with nothing else. Pass your own as an argument.
 const question =
-  process.argv[2] ?? 'My order A-1042 has not arrived yet. Where is it, and can I still cancel it?';
+  process.argv[2] ??
+  'My order A-1042 has not arrived yet. Where is it, and when should I expect it?';
 
 const response = await client.responses.create({
   model,

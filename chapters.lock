@@ -20,7 +20,7 @@
   = tools.ts
 05-scripted-model
   + harness.ts
-  ~ index.ts  +21 -48
+  ~ index.ts  +21 -49
   = instructions.ts
   + provider.ts
   + script.ts

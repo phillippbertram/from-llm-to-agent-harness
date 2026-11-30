@@ -33,7 +33,7 @@ The series opens with a prologue without code, [From machine learning to agents]
 
 A small online shop sells coffee, and an assistant answers the questions of its customers. The customer in every chapter is Ada, who is logged in, so the assistant may read her three orders: one delivered, one shipped and one still processing. The shop, the orders and the policies are made up and live in `shop.ts`.
 
-Chapters 1 to 7 answer the same question, so the differences stay visible: "My order A-1042 has not arrived yet. Where is it, and can I still cancel it?" From chapter 8 on, the assistant can act: "Has my order A-1077 shipped yet? If not, please cancel it."
+Chapters 1 to 7 answer the same question, so the differences stay visible: "My order A-1042 has not arrived yet. Where is it, and when should I expect it?" From chapter 8 on, the assistant can act: "Has my order A-1077 shipped yet? If not, please cancel it."
 
 ## Setup
 

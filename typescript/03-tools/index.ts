@@ -4,7 +4,8 @@ import { instructions } from './instructions.ts';
 import { tools } from './tools.ts';
 
 const question =
-  process.argv[2] ?? 'My order A-1042 has not arrived yet. Where is it, and can I still cancel it?';
+  process.argv[2] ??
+  'My order A-1042 has not arrived yet. Where is it, and when should I expect it?';
 
 // What the model is told about each tool. The function itself stays with us.
 const definitions = tools.map((tool): FunctionTool => ({

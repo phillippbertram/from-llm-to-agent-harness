@@ -3,7 +3,8 @@ import { instructions } from './instructions.ts';
 import { orders, policies, shipments } from './shop.ts';
 
 const question =
-  process.argv[2] ?? 'My order A-1042 has not arrived yet. Where is it, and can I still cancel it?';
+  process.argv[2] ??
+  'My order A-1042 has not arrived yet. Where is it, and when should I expect it?';
 
 // Everything the model may use goes into the request, as plain text.
 const facts = `

@@ -21,7 +21,7 @@ const cancelled = (state: RunState) =>
 const cases: Case[] = [
   {
     name: 'finds the parcel of a shipped order',
-    question: 'My order A-1042 has not arrived yet. Where is it, and can I still cancel it?',
+    question: 'My order A-1042 has not arrived yet. Where is it, and when should I expect it?',
     scenario: 'lookup',
     // The expected delivery date is the 21st and only comes from the shipment lookup.
     check: (state) =>
