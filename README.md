@@ -55,7 +55,7 @@ Chapters 1 to 4 and every run with the real model need an OpenAI API key:
 cp .env.example .env
 ```
 
-Then add your `OPENAI_API_KEY` to `.env`. The code uses the `openai` package (`^7.60.0`) and its Responses API. The default model is `gpt-5.2`; set `MODEL` in `.env` to try another one. Answers differ from run to run.
+Then add your `OPENAI_API_KEY` to `.env`. The code uses the `openai` package (`^7.60.0`) and its Responses API. The default model is `gpt-6.2-sol`; set `MODEL` in `.env` to try another one. Answers differ from run to run.
 
 ## Extras
 

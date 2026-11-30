@@ -12,7 +12,7 @@ if (!process.env.OPENAI_API_KEY) {
   console.error('OPENAI_API_KEY is missing. Add it to .env first (see .env.example).');
   process.exit(1);
 }
-const model = process.env.MODEL || 'gpt-5.2';
+const model = process.env.MODEL || 'gpt-6.2-sol';
 
 const root = new URL('../', import.meta.url);
 const readJson = async (path: string) => JSON.parse(await readFile(new URL(path, root), 'utf8'));

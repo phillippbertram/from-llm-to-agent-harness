@@ -2,12 +2,12 @@
   + index.ts
   + setup.ts
 02-context
-  ~ index.ts  +16 -3
+  ~ index.ts  +16 -4
   + instructions.ts
   = setup.ts
   + shop.ts
 03-tools
-  ~ index.ts  +46 -20
+  ~ index.ts  +46 -21
   ~ instructions.ts  +15 -1
   = setup.ts
   = shop.ts

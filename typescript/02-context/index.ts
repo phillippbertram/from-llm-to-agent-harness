@@ -27,5 +27,6 @@ const response = await client.responses.create({
 console.log(response.output_text);
 
 // All of the facts travel with every question, and the model counts them as input tokens.
-const { input_tokens, output_tokens } = response.usage ?? {};
-console.log(`\n(${input_tokens} input tokens, ${output_tokens} output tokens)`);
+const { input_tokens, output_tokens, output_tokens_details } = response.usage ?? {};
+const reasoning = `${output_tokens_details?.reasoning_tokens ?? 0} of them reasoning`;
+console.log(`\n(${input_tokens} input tokens, ${output_tokens} output tokens, ${reasoning})`);
