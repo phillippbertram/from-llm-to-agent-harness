@@ -1,6 +1,6 @@
 # From LLM to agent harness
 
-Companion code for a hands-on blog series on [phillippbertram.de](https://www.phillippbertram.de/en/blog/series/from-llm-to-agent-harness). It starts with one call to a language model and ends with a small agent harness, in ten short chapters after a short history. The chapters are plain TypeScript without an agent framework, so you can see what happens between your code and the model.
+Companion code for the hands-on blog series [An agent walks into a coffee shop](https://www.phillippbertram.de/en/blog/series/agents-demystified) on phillippbertram.de. It starts with one call to a language model and ends with a small agent harness, in ten short chapters after a short history. The chapters are plain TypeScript without an agent framework, so you can see what happens between your code and the model.
 
 The series is still being written. An article link works once its chapter is published.
 
@@ -14,20 +14,20 @@ diff -ru typescript/06-tool-errors typescript/07-limits
 
 [`typescript/10-harness`](typescript/10-harness) is the finished harness.
 
-The series opens with a prologue without code, [From machine learning to agents](https://www.phillippbertram.de/en/blog/from-machine-learning-to-agents), as chapter 0, and closes with a chapter without code, [Where agents stand, and what comes next](https://www.phillippbertram.de/en/blog/where-agents-stand-and-what-comes-next). Chapter N always belongs to folder N.
+The series opens with a prologue without code, [Agent Smith doesn’t work here](https://www.phillippbertram.de/en/blog/from-machine-learning-to-agents), as chapter 0, and closes with a chapter without code, [What the SDK does for you now](https://www.phillippbertram.de/en/blog/where-agents-stand-and-what-comes-next). Chapter N always belongs to folder N.
 
-| Chapter | Article                                                                                                                    | Folder                                                  | Run         | API key |
-| ------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- | ----------- | ------- |
-| 1       | [One call, one answer](https://www.phillippbertram.de/en/blog/one-llm-call-one-answer)                                     | [`01-first-call`](typescript/01-first-call)             | `pnpm ch01` | yes     |
-| 2       | [Instructions and context](https://www.phillippbertram.de/en/blog/instructions-and-context)                                | [`02-context`](typescript/02-context)                   | `pnpm ch02` | yes     |
-| 3       | [Tools: the model asks, your code runs](https://www.phillippbertram.de/en/blog/tool-calling-the-model-asks-your-code-runs) | [`03-tools`](typescript/03-tools)                       | `pnpm ch03` | yes     |
-| 4       | [The loop: now it is an agent](https://www.phillippbertram.de/en/blog/the-agent-loop)                                      | [`04-loop`](typescript/04-loop)                         | `pnpm ch04` | yes     |
-| 5       | [A script plays the model](https://www.phillippbertram.de/en/blog/a-script-plays-the-model)                                | [`05-scripted-model`](typescript/05-scripted-model)     | `pnpm ch05` | no      |
-| 6       | [Errors go back to the model](https://www.phillippbertram.de/en/blog/tool-errors-go-back-to-the-model)                     | [`06-tool-errors`](typescript/06-tool-errors)           | `pnpm ch06` | no      |
-| 7       | [Know when to stop](https://www.phillippbertram.de/en/blog/agent-limits-know-when-to-stop)                                 | [`07-limits`](typescript/07-limits)                     | `pnpm ch07` | no      |
-| 8       | [Actions wait for a yes](https://www.phillippbertram.de/en/blog/agent-actions-wait-for-approval)                           | [`08-approval`](typescript/08-approval)                 | `pnpm ch08` | no      |
-| 9       | [Pause and resume](https://www.phillippbertram.de/en/blog/pause-and-resume-an-agent-run)                                   | [`09-pause-and-resume`](typescript/09-pause-and-resume) | `pnpm ch09` | no      |
-| 10      | [The finished harness](https://www.phillippbertram.de/en/blog/the-finished-agent-harness)                                  | [`10-harness`](typescript/10-harness)                   | `pnpm ch10` | no      |
+| Chapter | Article                                                                                                                  | Folder                                                  | Run         | API key |
+| ------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------- | ----------- | ------- |
+| 1       | [One call later, where’s my coffee?](https://www.phillippbertram.de/en/blog/one-llm-call-one-answer)                     | [`01-first-call`](typescript/01-first-call)             | `pnpm ch01` | yes     |
+| 2       | [The order number was in the prompt. The order wasn’t.](https://www.phillippbertram.de/en/blog/instructions-and-context) | [`02-context`](typescript/02-context)                   | `pnpm ch02` | yes     |
+| 3       | [Let me look that up](https://www.phillippbertram.de/en/blog/tool-calling-the-model-asks-your-code-runs)                 | [`03-tools`](typescript/03-tools)                       | `pnpm ch03` | yes     |
+| 4       | [The loop: now it is an agent](https://www.phillippbertram.de/en/blog/the-agent-loop)                                    | [`04-loop`](typescript/04-loop)                         | `pnpm ch04` | yes     |
+| 5       | [Today, a script plays the model](https://www.phillippbertram.de/en/blog/a-script-plays-the-model)                       | [`05-scripted-model`](typescript/05-scripted-model)     | `pnpm ch05` | no      |
+| 6       | [Errors go back to the model](https://www.phillippbertram.de/en/blog/tool-errors-go-back-to-the-model)                   | [`06-tool-errors`](typescript/06-tool-errors)           | `pnpm ch06` | no      |
+| 7       | [Know when to stop](https://www.phillippbertram.de/en/blog/agent-limits-know-when-to-stop)                               | [`07-limits`](typescript/07-limits)                     | `pnpm ch07` | no      |
+| 8       | [Did you mean to cancel that?](https://www.phillippbertram.de/en/blog/agent-actions-wait-for-approval)                   | [`08-approval`](typescript/08-approval)                 | `pnpm ch08` | no      |
+| 9       | [Ada can wait. The process can exit.](https://www.phillippbertram.de/en/blog/pause-and-resume-an-agent-run)              | [`09-pause-and-resume`](typescript/09-pause-and-resume) | `pnpm ch09` | no      |
+| 10      | [The finished harness](https://www.phillippbertram.de/en/blog/the-finished-agent-harness)                                | [`10-harness`](typescript/10-harness)                   | `pnpm ch10` | no      |
 
 ## The example
 
@@ -67,8 +67,9 @@ Demos that the articles mention but that are not steps on the way to the harness
 | [`extras/conversation`](extras/conversation)           | `pnpm extra:chat`     | A follow-up question with and without the earlier messages: a model keeps nothing between two requests. |
 | [`extras/workflow-vs-agent`](extras/workflow-vs-agent) | `pnpm extra:workflow` | The same task twice: once the code decides the steps (workflow), once the model decides (agent).        |
 | [`extras/with-an-sdk`](extras/with-an-sdk)             | `pnpm extra:sdk`      | The assistant of chapter 10 again with the OpenAI Agents SDK, to see what such a library takes over.    |
+| [`extras/skills`](extras/skills)                       | a file to read        | A skill for cancelling a coffee order: written steps an agent loads when a request calls for them.      |
 
-All of them need an API key. The web search is billed per call. `extras/with-an-sdk` is the only code here that uses an agent library (`@openai/agents`, with `zod` for its schemas).
+Every demo with a command needs an API key. The web search is billed per call. `extras/with-an-sdk` is the only code here that uses an agent library (`@openai/agents`, with `zod` for its schemas).
 
 ## Keeping the chapters honest
 

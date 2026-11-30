@@ -1,6 +1,6 @@
-# 09 · Pause and resume
+# 09 · Ada can wait. The process can exit.
 
-Chapter 9 of the series, article: [Pause and resume](https://www.phillippbertram.de/en/blog/pause-and-resume-an-agent-run).
+Chapter 9 of the series, article: [Ada can wait. The process can exit.](https://www.phillippbertram.de/en/blog/pause-and-resume-an-agent-run).
 
 The run is saved as a JSON file after every step. An action without a decision pauses the run and ends the process, and a second process continues it.
 

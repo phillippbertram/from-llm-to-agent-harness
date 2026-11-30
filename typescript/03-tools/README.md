@@ -1,6 +1,6 @@
-# 03 · Tools: the model asks, your code runs
+# 03 · Let me look that up
 
-Chapter 3 of the series, article: [Tools: the model asks, your code runs](https://www.phillippbertram.de/en/blog/tool-calling-the-model-asks-your-code-runs).
+Chapter 3 of the series, article: [Let me look that up](https://www.phillippbertram.de/en/blog/tool-calling-the-model-asks-your-code-runs).
 
 Two tools, `getOrder` and `trackShipment`, and one round trip written out by hand: the model asks for a tool, the program runs it and sends the result back. Only the policies and a list of order ids stay in the request.
 

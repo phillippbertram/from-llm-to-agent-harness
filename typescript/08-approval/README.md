@@ -1,6 +1,6 @@
-# 08 · Actions wait for a yes
+# 08 · Did you mean to cancel that?
 
-Chapter 8 of the series, article: [Actions wait for a yes](https://www.phillippbertram.de/en/blog/agent-actions-wait-for-approval).
+Chapter 8 of the series, article: [Did you mean to cancel that?](https://www.phillippbertram.de/en/blog/agent-actions-wait-for-approval).
 
 `cancelOrder` is the first tool that changes something. The shop's cancellation policy is a rule in code (`check`), and a person is asked before the action runs.
 
