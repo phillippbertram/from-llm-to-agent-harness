@@ -50,6 +50,10 @@ const commands: Command[] = [
   { script: 'ch08', answer: 'n' },
   { script: 'extra:cutoff' },
   { script: 'extra:chat' },
+  // Chapter 2, where pasting everything stops working: the whole order table, no date, other customers.
+  { script: 'extra:paste', args: ['table'] },
+  { script: 'extra:paste', args: ['date'] },
+  { script: 'extra:paste', args: ['others'] },
   { script: 'extra:workflow' },
   { script: 'extra:sdk', answer: 'y' },
 ];
@@ -72,7 +76,9 @@ const fence = (text: string) =>
   '`'.repeat(Math.max(3, ...(text.match(/`+/g) ?? []).map((run) => run.length + 1)));
 
 const today = day(new Date());
-const file = new URL(`recordings/${today}${process.argv[2] ? `-${process.argv[2]}` : ''}.md`, root);
+// `extra:chat` becomes `extra-chat`: a colon in a file name breaks a checkout on Windows.
+const suffix = only ? `-${only.replaceAll(':', '-')}` : '';
+const file = new URL(`recordings/${today}${suffix}.md`, root);
 await mkdir(new URL('recordings/', root), { recursive: true });
 const sections = [
   `# Recorded runs, ${today}`,

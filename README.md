@@ -65,6 +65,7 @@ Demos that the articles mention but that are not steps on the way to the harness
 | ------------------------------------------------------ | --------------------- | ------------------------------------------------------------------------------------------------------- |
 | [`extras/knowledge-cutoff`](extras/knowledge-cutoff)   | `pnpm extra:cutoff`   | The same question twice: from the model's training alone, and with the built-in web search tool.        |
 | [`extras/conversation`](extras/conversation)           | `pnpm extra:chat`     | A follow-up question with and without the earlier messages: a model keeps nothing between two requests. |
+| [`extras/paste-everything`](extras/paste-everything)   | `pnpm extra:paste`    | Chapter 2 with too much or too little in the request: a whole order table, no date, other customers.    |
 | [`extras/workflow-vs-agent`](extras/workflow-vs-agent) | `pnpm extra:workflow` | The same task twice: once the code decides the steps (workflow), once the model decides (agent).        |
 | [`extras/with-an-sdk`](extras/with-an-sdk)             | `pnpm extra:sdk`      | The assistant of chapter 10 again with the OpenAI Agents SDK, to see what such a library takes over.    |
 | [`extras/skills`](extras/skills)                       | a file to read        | A skill for cancelling a coffee order: written steps an agent loads when a request calls for them.      |

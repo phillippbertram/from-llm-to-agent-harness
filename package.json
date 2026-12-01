@@ -21,6 +21,7 @@
     "eval": "node --env-file-if-exists=.env typescript/10-harness/eval.ts",
     "extra:cutoff": "node --env-file-if-exists=.env extras/knowledge-cutoff/index.ts",
     "extra:chat": "node --env-file-if-exists=.env extras/conversation/index.ts",
+    "extra:paste": "node --env-file-if-exists=.env extras/paste-everything/index.ts",
     "extra:sdk": "node --env-file-if-exists=.env extras/with-an-sdk/index.ts",
     "extra:workflow": "node --env-file-if-exists=.env extras/workflow-vs-agent/index.ts",
     "test": "node --test typescript/10-harness/harness.test.ts",
