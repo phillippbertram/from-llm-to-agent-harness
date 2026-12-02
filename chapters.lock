@@ -18,63 +18,56 @@
   = setup.ts
   = shop.ts
   = tools.ts
-05-scripted-model
-  + harness.ts
-  ~ index.ts  +21 -49
+05-sdk
+  ~ index.ts  +17 -44
   = instructions.ts
-  + provider.ts
-  + script.ts
+  ~ setup.ts  +6 -3
+  = shop.ts
+  ~ tools.ts  +22 -36
+06-errors-and-limits
+  ~ index.ts  +22 -5
+  = instructions.ts
   = setup.ts
   = shop.ts
-  = tools.ts
-06-tool-errors
-  ~ harness.ts  +20 -4
-  = index.ts
+  ~ tools.ts  +36 -8
+07-approval
+  ~ index.ts  +22 -4
   = instructions.ts
-  = provider.ts
-  ~ script.ts  +11 -0
   = setup.ts
   = shop.ts
-  ~ tools.ts  +41 -12
-07-limits
-  ~ harness.ts  +56 -19
-  ~ index.ts  +3 -3
-  = instructions.ts
-  = provider.ts
-  ~ script.ts  +16 -1
-  = setup.ts
-  = shop.ts
-  = tools.ts
-08-approval
-  ~ harness.ts  +13 -3
-  ~ index.ts  +15 -5
-  = instructions.ts
-  = provider.ts
-  ~ script.ts  +40 -8
-  = setup.ts
-  = shop.ts
-  ~ tools.ts  +26 -0
-09-pause-and-resume
+  ~ tools.ts  +22 -1
+08-pause-and-resume
   + .gitignore
-  ~ harness.ts  +42 -15
-  ~ index.ts  +28 -12
+  ~ index.ts  +35 -16
   = instructions.ts
-  = provider.ts
-  = script.ts
   = setup.ts
   = shop.ts
   + store.ts
   = tools.ts
-10-harness
+09-traces-and-tests
   = .gitignore
+  + agent.test.ts
+  + agent.ts
   + eval.ts
-  + harness.test.ts
-  = harness.ts
-  = index.ts
+  ~ index.ts  +20 -21
   = instructions.ts
-  = provider.ts
-  = script.ts
+  + scenarios.ts
   = setup.ts
   = shop.ts
   = store.ts
   = tools.ts
+  + trace.ts
+10-mcp
+  = .gitignore
+  ~ agent.test.ts  +46 -16
+  ~ agent.ts  +14 -4
+  ~ eval.ts  +4 -1
+  ~ index.ts  +19 -4
+  = instructions.ts
+  = scenarios.ts
+  + server.ts
+  = setup.ts
+  = shop.ts
+  = store.ts
+  ~ tools.ts  +44 -57
+  ~ trace.ts  +2 -0

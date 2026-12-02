@@ -18,11 +18,13 @@ const root = new URL('../', import.meta.url);
 const readJson = async (path: string) => JSON.parse(await readFile(new URL(path, root), 'utf8'));
 const { scripts } = (await readJson('package.json')) as { scripts: Record<string, string> };
 const openai = (await readJson('node_modules/openai/package.json')) as { version: string };
+const agents = (await readJson('node_modules/@openai/agents/package.json')) as { version: string };
 
 // A script from package.json, extra arguments, and what to type when the program asks.
 type Command = { script: string; args?: string[]; answer?: string };
 
 const cancel = 'Has my order A-1077 shipped yet? If not, please cancel it.';
+const lookup = 'My order A-1042 has not arrived yet. Where is it, and when should I expect it?';
 
 const commands: Command[] = [
   // Chapter 1: the model on its own, with a private question and a question about something new.
@@ -33,30 +35,41 @@ const commands: Command[] = [
   // Chapter 2: a second question sends all the facts along again.
   { script: 'ch02' },
   { script: 'ch02', args: ['What is your returns policy?'] },
+  // Chapter 3: one round trip by hand, then a question that needs no tool.
   { script: 'ch03' },
+  { script: 'ch03', args: ['What is your returns policy?'] },
   // Chapter 4 twice: the same question can take a different route.
   { script: 'ch04' },
   { script: 'ch04' },
-  // From chapter 5 on, the same harness with the real model instead of the script.
+  // Chapter 5: the same question as chapter 4, now with the Agents SDK running the loop.
   { script: 'ch05' },
-  { script: 'ch06' },
-  // An order id without its prefix: does a real model correct itself after the tool's error?
-  { script: 'ch06', args: ['--question', 'Where is my order 1042?'] },
-  { script: 'ch07' },
-  { script: 'ch07', args: ['--question', cancel] },
-  // Chapter 8 asks before an action runs. The recorder says yes.
-  { script: 'ch08', answer: 'y' },
+  // Chapter 6: an order id without its prefix, a carrier that is down, a run that is cut short.
+  { script: 'ch06', args: ['Where is my order 1042?'] },
+  { script: 'ch06', args: ['--carrier-down'] },
+  { script: 'ch06', args: ['--max-turns', '2'] },
+  // The assistant has no tool that cancels yet. What does it do with this question?
+  { script: 'ch06', args: [cancel] },
+  // Chapter 7 asks before an action runs. The recorder says yes.
+  { script: 'ch07', answer: 'y' },
   // And with a no: what does a real model do with a declined action?
-  { script: 'ch08', answer: 'n' },
+  { script: 'ch07', answer: 'n' },
+  // An order that has shipped: the rule says no before anyone is asked.
+  { script: 'ch07', args: ['Please cancel my order A-1042.'], answer: 'y' },
+  // Chapter 9: the lookup again, with its trace printed in the terminal.
+  { script: 'ch09', args: ['--trace', lookup] },
   { script: 'extra:cutoff' },
   { script: 'extra:chat' },
+  // Chapter 2, where pasting everything stops working: the whole order table, no date, other customers.
+  { script: 'extra:paste', args: ['table'] },
+  { script: 'extra:paste', args: ['date'] },
+  { script: 'extra:paste', args: ['others'] },
   { script: 'extra:workflow' },
-  { script: 'extra:sdk', answer: 'y' },
 ];
 
 // `pnpm record ch01` records only the commands of that script.
 const only = process.argv[2];
-const known = [...new Set([...commands.map((command) => command.script), 'ch09', 'ch10', 'eval'])];
+const saved = ['ch08', 'ch10', 'extra:harness'];
+const known = [...new Set([...commands.map((command) => command.script), ...saved, 'eval'])];
 if (only && !known.includes(only)) {
   console.error(`Nothing to record for "${only}". Use one of: ${known.join(', ')}.`);
   process.exit(1);
@@ -72,12 +85,14 @@ const fence = (text: string) =>
   '`'.repeat(Math.max(3, ...(text.match(/`+/g) ?? []).map((run) => run.length + 1)));
 
 const today = day(new Date());
-const file = new URL(`recordings/${today}${process.argv[2] ? `-${process.argv[2]}` : ''}.md`, root);
+// `extra:chat` becomes `extra-chat`: a colon in a file name breaks a checkout on Windows.
+const suffix = only ? `-${only.replaceAll(':', '-')}` : '';
+const file = new URL(`recordings/${today}${suffix}.md`, root);
 await mkdir(new URL('recordings/', root), { recursive: true });
 const sections = [
   `# Recorded runs, ${today}`,
   '',
-  `Recorded with \`pnpm record\`: model \`${model}\`, openai ${openai.version}, Node.js ${process.version}.`,
+  `Recorded with \`pnpm record\`: model \`${model}\`, openai ${openai.version}, @openai/agents ${agents.version}, Node.js ${process.version}.`,
   'Every block holds everything the command printed, stdout and stderr.',
   'Where a program asked a question, the answer the recorder typed follows the prompt, as a terminal would show it.',
   'Nothing else is added or removed.',
@@ -112,18 +127,25 @@ async function record({ script, args = [], answer }: Command) {
 
 for (const command of commands) if (wanted(command.script)) await record(command);
 
-// Chapters 9 and 10 pause before an action and save the run. Continue it with a yes each time.
+// From chapter 8 on, a run pauses before an action and is saved. Continue it with a yes each time.
+// The harness built by hand does the same.
 const paused = (output: string) => /Continue with --resume (\S+)/.exec(output)?.[1];
-for (const script of ['ch09', 'ch10'].filter(wanted)) {
+for (const script of saved.filter(wanted)) {
   let output = await record({ script });
   for (let id = paused(output); id; id = paused(output)) {
     output = await record({ script, args: ['--resume', id, '--approve'] });
   }
 }
-// The eval of chapter 10: three questions, checked against the real model.
+// The eval of chapter 9: three questions, checked against the real model.
 if (wanted('eval')) await record({ script: 'eval' });
 
-await rm(new URL('typescript/09-pause-and-resume/runs/', root), { recursive: true, force: true });
-await rm(new URL('typescript/10-harness/runs/', root), { recursive: true, force: true });
+for (const folder of [
+  'typescript/08-pause-and-resume',
+  'typescript/09-traces-and-tests',
+  'typescript/10-mcp',
+  'extras/harness-by-hand',
+]) {
+  await rm(new URL(`${folder}/runs/`, root), { recursive: true, force: true });
+}
 
 console.log(`\nSaved ${fileURLToPath(file)}`);

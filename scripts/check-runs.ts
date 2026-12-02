@@ -1,8 +1,10 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { capture } from './capture.ts';
 
-// Replays every offline run of every chapter and compares what it prints with the expected
-// text in transcripts/<chapter>/<name>.txt. The terminal blocks in the articles are these files.
+// Replays every offline run and compares what it prints with the expected text in
+// transcripts/<folder>/<name>.txt. The terminal blocks in the articles are these files.
+// Offline runs exist from chapter 9 on, where a script can play the model, and for the
+// harness built by hand in extras/.
 //
 //   pnpm check:runs           fails when a program prints something else
 //   pnpm check:runs --write   records the transcripts again after an intended change
@@ -17,12 +19,7 @@ type Run = { name: string; args: string[]; answer?: string; before?: string[][];
 const scenario = (name: string): Run => ({ name, args: ['--scenario', name] });
 const pause = (id: string) => ['--offline', '--id', id];
 
-const lookups = [scenario('lookup'), scenario('bad-arguments')];
-const errors = [...lookups, scenario('wrong-id')];
-const limits = [...errors, scenario('endless'), scenario('expensive')];
-const saved: Run[] = [
-  ...limits,
-  scenario('cancel-shipped'),
+const paused: Run[] = [
   { name: 'pause', args: pause('demo') },
   { name: 'waiting', args: ['--offline', '--resume', 'demo'], before: [pause('demo')] },
   {
@@ -32,19 +29,36 @@ const saved: Run[] = [
   },
   { name: 'reject', args: ['--offline', '--resume', 'demo', '--reject'], before: [pause('demo')] },
 ];
+const evaluation: Run = { name: 'eval', args: ['--offline'], file: 'eval.ts' };
 
-const chapters: Record<string, Run[]> = {
-  '05-scripted-model': lookups,
-  '06-tool-errors': errors,
-  '07-limits': limits,
-  '08-approval': [
-    ...limits,
-    scenario('cancel-shipped'),
-    { name: 'cancel-yes', args: ['--offline'], answer: 'y' },
-    { name: 'cancel-no', args: ['--offline'], answer: 'n' },
-  ],
-  '09-pause-and-resume': saved,
-  '10-harness': [...saved, { name: 'eval', args: ['--offline'], file: 'eval.ts' }],
+// The chapters built on the SDK. Broken arguments are left to the tests: the SDK stops such a
+// call before a tool starts, so the program has nothing to print for it.
+const sdk: Run[] = [
+  scenario('lookup'),
+  scenario('wrong-id'),
+  scenario('unknown-tool'),
+  scenario('endless'),
+  scenario('cancel-shipped'),
+  ...paused,
+  evaluation,
+];
+
+// The harness built by hand, with its own scripted model and its three limits.
+const byHand: Run[] = [
+  scenario('lookup'),
+  scenario('bad-arguments'),
+  scenario('wrong-id'),
+  scenario('endless'),
+  scenario('expensive'),
+  scenario('cancel-shipped'),
+  ...paused,
+  evaluation,
+];
+
+const folders: Record<string, Run[]> = {
+  'typescript/09-traces-and-tests': sdk,
+  'typescript/10-mcp': sdk,
+  'extras/harness-by-hand': byHand,
 };
 
 // What a reader sees in the terminal. A crash prints a stack trace with local paths, so only
@@ -60,13 +74,14 @@ const write = process.argv.includes('--write');
 let failed = 0;
 let count = 0;
 
-for (const [chapter, runs] of Object.entries(chapters)) {
-  const index = `typescript/${chapter}/index.ts`;
-  const savedRuns = new URL(`typescript/${chapter}/runs/`, root);
+for (const [folder, runs] of Object.entries(folders)) {
+  const chapter = folder.split('/').at(-1);
+  const index = `${folder}/index.ts`;
+  const savedRuns = new URL(`${folder}/runs/`, root);
   for (const run of runs) {
     rmSync(savedRuns, { recursive: true, force: true });
     for (const args of run.before ?? []) await capture([index, ...args], { cwd: root });
-    const program = run.file ? `typescript/${chapter}/${run.file}` : index;
+    const program = run.file ? `${folder}/${run.file}` : index;
     const { stdout, stderr, result } = await capture([program, ...run.args], {
       cwd: root,
       answer: run.answer,

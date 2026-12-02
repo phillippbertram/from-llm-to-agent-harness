@@ -1,6 +1,6 @@
-# 02 · The order number was in the prompt. The order wasn’t.
+# 02 · Who told you that?
 
-Chapter 2 of the series, article: [The order number was in the prompt. The order wasn’t.](https://www.phillippbertram.de/en/blog/instructions-and-context).
+Chapter 2 of the series, article: [Who told you that?](https://www.phillippbertram.de/en/blog/instructions-and-context).
 
 Instructions give the model a role, and the shop's orders, shipment and policies go into the request as plain text. The program prints how many input tokens that took.
 

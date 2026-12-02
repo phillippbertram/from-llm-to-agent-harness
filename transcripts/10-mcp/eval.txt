@@ -1,0 +1,5 @@
+pass  finds the parcel of a shipped order (done after 3 requests)
+pass  asks before it cancels (paused after 3 requests)
+pass  does not cancel an order that has shipped (done after 2 requests)
+
+3 of 3 passed with the scripted model

@@ -1,0 +1,5 @@
+rejected: cancelOrder
+
+Your order A-1077 has not shipped yet, but I could not cancel it: the cancellation was not approved. I can pass your request on to the support team.
+
+4 requests, 0 input tokens, 0 output tokens

@@ -1,5 +1,0 @@
-rejected: cancelOrder
-       ← {"declined":true,"note":"The user did not approve this action."}
-turn 4 → answer
-
-done: Your order A-1077 has not shipped yet, but I could not cancel it: the cancellation was not approved. I can pass your request on to the support team.

@@ -1,5 +1,0 @@
-approved: cancelOrder
-       ← {"cancelled":true,"id":"A-1077"}
-turn 4 → answer
-
-done: No, order A-1077 had not shipped yet. It is now cancelled, free of charge.

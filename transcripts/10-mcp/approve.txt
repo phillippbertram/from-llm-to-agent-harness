@@ -1,0 +1,7 @@
+approved: cancelOrder
+  → cancelOrder({"id":"A-1077"})
+  ← {"cancelled":true,"id":"A-1077"}
+
+No, order A-1077 had not shipped yet. It is now cancelled, free of charge.
+
+4 requests, 0 input tokens, 0 output tokens

@@ -1,0 +1,7 @@
+  → getOrder({"id":"1077"})
+  ← {"error":"Unknown order \"1077\". Use one of: A-0981, A-1042, A-1077."}
+  → getOrder({"id":"A-1077"})
+  ← {"id":"A-1077","placedOn":"2026-11-19","status":"processing","items":["2 x espresso beans, 250 g","1 x paper filters, pack of 100"],"total":"22.30 EUR"}
+
+Paused: cancelOrder({"id":"A-1077"}) is waiting for approval.
+Saved as runs/demo.json. Continue with --resume demo --approve (or --reject).

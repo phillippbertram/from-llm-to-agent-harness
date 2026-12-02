@@ -1,7 +1,0 @@
-turn 1 → getOrder({"id":"A-1042"})
-       ← {"id":"A-1042","placedOn":"2026-11-14","status":"shipped","shippedOn":"2026-11-17","trackingId":"TRK …
-turn 2 → trackShipment({"trackingId":"TRK-58213"})
-       ← {"trackingId":"TRK-58213","lastScan":"regional sorting centre","expectedDelivery":"2026-11-21"}
-turn 3 → answer
-
-done: Your order A-1042 was shipped on 17 November and should arrive on 21 November. The carrier last scanned it at the regional sorting centre.
