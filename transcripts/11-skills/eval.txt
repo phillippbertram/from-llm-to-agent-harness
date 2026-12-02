@@ -1,0 +1,7 @@
+pass  finds the parcel of a shipped order (done after 3 requests)
+pass  asks before it cancels (paused after 4 requests)
+pass  does not cancel an order that has shipped (done after 2 requests)
+pass  loads the cancellation procedure before it asks to cancel (paused after 4 requests)
+pass  loads no procedure for a plain lookup (done after 3 requests)
+
+5 of 5 passed with the scripted model

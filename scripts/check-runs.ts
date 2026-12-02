@@ -58,6 +58,7 @@ const byHand: Run[] = [
 const folders: Record<string, Run[]> = {
   'typescript/09-traces-and-tests': sdk,
   'typescript/10-mcp': sdk,
+  'typescript/11-skills': sdk,
   'extras/harness-by-hand': byHand,
 };
 

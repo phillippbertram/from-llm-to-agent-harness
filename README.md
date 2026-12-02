@@ -1,8 +1,8 @@
 # From LLM to agent harness
 
-Companion code for the hands-on blog series [An agent walks into a coffee shop](https://www.phillippbertram.de/en/blog/series/agents-demystified) on phillippbertram.de. It starts with one call to a language model and ends with a small agent that looks up orders, asks before it cancels one and gets its tools from a server of their own, in ten short chapters after a short history.
+Companion code for the hands-on blog series [An agent walks into a coffee shop](https://www.phillippbertram.de/en/blog/series/agents-demystified) on phillippbertram.de. It starts with one call to a language model and ends with a small agent that looks up orders, asks before it cancels one, gets its tools from a server of their own and loads the shop's procedures when it needs them, in eleven short chapters after a short history.
 
-The series has two halves. Chapters 1 to 4 are plain TypeScript without an agent framework, so you can see what happens between your code and the model: a call, context, tools and the loop that makes it an agent. Chapter 5 builds the same agent with the OpenAI Agents SDK, and chapters 6 to 10 use it for what a product needs around the loop: errors and limits, approval, saved runs, traces and tests, and tools on an MCP server.
+The series has two halves. Chapters 1 to 4 are plain TypeScript without an agent framework, so you can see what happens between your code and the model: a call, context, tools and the loop that makes it an agent. Chapter 5 builds the same agent with the OpenAI Agents SDK, and chapters 6 to 11 use it for what a product needs around the loop: errors and limits, approval, saved runs, traces and tests, tools on an MCP server and skills.
 
 Article titles are linked as the chapters are published.
 
@@ -28,6 +28,7 @@ The series opens with a prologue without code, [Agent Smith doesn’t work here]
 | 8       | Ada can wait. The process can exit.                                                                  | [`08-pause-and-resume`](typescript/08-pause-and-resume)   | `pnpm ch08` | yes        |
 | 9       | Today, a script plays the model                                                                      | [`09-traces-and-tests`](typescript/09-traces-and-tests)   | `pnpm ch09` | or offline |
 | 10      | Tools from next door                                                                                 | [`10-mcp`](typescript/10-mcp)                             | `pnpm ch10` | or offline |
+| 11      | It’s in the binder                                                                                   | [`11-skills`](typescript/11-skills)                       | `pnpm ch11` | or offline |
 
 ### The second half by hand
 
@@ -47,7 +48,7 @@ You need Node.js 24 or newer (it runs TypeScript files directly) and pnpm.
 pnpm install
 ```
 
-Chapters 9 and 10 run offline, because a script can play the model there, and so does the harness built by hand:
+Chapters 9 to 11 run offline, because a script can play the model there, and so does the harness built by hand:
 
 ```bash
 pnpm ch09 --scenario wrong-id
@@ -74,7 +75,6 @@ Demos that the articles mention but that are not chapters of their own:
 | [`extras/paste-everything`](extras/paste-everything)   | `pnpm extra:paste`    | Chapter 2 with too much or too little in the request: a whole order table, no date, other customers.     |
 | [`extras/workflow-vs-agent`](extras/workflow-vs-agent) | `pnpm extra:workflow` | The same task twice: once the code decides the steps (workflow), once the model decides (agent).         |
 | [`extras/harness-by-hand`](extras/harness-by-hand)     | `pnpm extra:harness`  | Chapters 5 to 9 without a library: a small harness with limits, approval, saved runs, tests and an eval. |
-| [`extras/skills`](extras/skills)                       | a file to read        | A skill for cancelling a coffee order: written steps an agent loads when a request calls for them.       |
 
 Every demo with a command needs an API key, except `extras/harness-by-hand` with `--offline`. The web search is billed per call.
 
@@ -82,14 +82,14 @@ Every demo with a command needs an API key, except `extras/harness-by-hand` with
 
 Ten copies of the same files drift apart easily. A few scripts prevent that, and `pnpm check` runs all of it without an API key:
 
-| Command                 | What it does                                                                                                                                                                                      |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm check:chapters`   | Compares every chapter with the one before it and fails when the result differs from [`chapters.lock`](chapters.lock). A fix that was not carried into the later chapters shows up here.          |
-| `pnpm propagate <file>` | Carries the uncommitted change of one chapter file into the same file of every later chapter, and stops where it does not fit.                                                                    |
-| `pnpm check:runs`       | Replays every offline run of chapters 9 and 10 and of the harness built by hand, and compares the output with [`transcripts/`](transcripts). The terminal blocks in the articles are these files. |
-| `pnpm test`             | The tests of chapters 9 and 10 and of the harness built by hand. A script plays the model in all of them.                                                                                         |
-| `pnpm eval --offline`   | The eval of chapter 9 with the scripted model. Without `--offline` it asks the real model.                                                                                                        |
-| `pnpm typecheck`        | TypeScript over all chapters.                                                                                                                                                                     |
+| Command                 | What it does                                                                                                                                                                                     |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `pnpm check:chapters`   | Compares every chapter with the one before it and fails when the result differs from [`chapters.lock`](chapters.lock). A fix that was not carried into the later chapters shows up here.         |
+| `pnpm propagate <file>` | Carries the uncommitted change of one chapter file into the same file of every later chapter, and stops where it does not fit.                                                                   |
+| `pnpm check:runs`       | Replays every offline run of chapters 9 to 11 and of the harness built by hand, and compares the output with [`transcripts/`](transcripts). The terminal blocks in the articles are these files. |
+| `pnpm test`             | The tests of chapters 9 to 11 and of the harness built by hand. A script plays the model in all of them.                                                                                         |
+| `pnpm eval --offline`   | The eval of chapter 9 with the scripted model. Without `--offline` it asks the real model.                                                                                                       |
+| `pnpm typecheck`        | TypeScript over all chapters.                                                                                                                                                                    |
 
 After an intended change, `pnpm check:chapters --write` and `pnpm check:runs --write` update the lock and the transcripts.
 

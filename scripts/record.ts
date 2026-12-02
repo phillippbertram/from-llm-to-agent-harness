@@ -57,6 +57,11 @@ const commands: Command[] = [
   { script: 'ch07', args: ['Please cancel my order A-1042.'], answer: 'y' },
   // Chapter 9: the lookup again, with its trace printed in the terminal.
   { script: 'ch09', args: ['--trace', lookup] },
+  // Chapter 11: a lookup needs no procedure, a question about a return has one.
+  { script: 'ch11', args: [lookup] },
+  { script: 'ch11', args: ['Can I still return my order A-0981?'] },
+  // The request of chapter 7 that the rule refused. Does the procedure change the route?
+  { script: 'ch11', args: ['Please cancel my order A-1042.'] },
   { script: 'extra:cutoff' },
   { script: 'extra:chat' },
   // Chapter 2, where pasting everything stops working: the whole order table, no date, other customers.
@@ -68,8 +73,10 @@ const commands: Command[] = [
 
 // `pnpm record ch01` records only the commands of that script.
 const only = process.argv[2];
-const saved = ['ch08', 'ch10', 'extra:harness'];
-const known = [...new Set([...commands.map((command) => command.script), ...saved, 'eval'])];
+const saved = ['ch08', 'ch10', 'ch11:cancel', 'extra:harness'];
+const known = [
+  ...new Set([...commands.map((command) => command.script), ...saved, 'eval', 'ch11:eval']),
+];
 if (only && !known.includes(only)) {
   console.error(`Nothing to record for "${only}". Use one of: ${known.join(', ')}.`);
   process.exit(1);
@@ -130,7 +137,9 @@ for (const command of commands) if (wanted(command.script)) await record(command
 // From chapter 8 on, a run pauses before an action and is saved. Continue it with a yes each time.
 // The harness built by hand does the same.
 const paused = (output: string) => /Continue with --resume (\S+)/.exec(output)?.[1];
-for (const script of saved.filter(wanted)) {
+for (const name of saved.filter(wanted)) {
+  // `ch11:cancel` is the paused run of chapter 11, apart from its two questions above.
+  const script = name.replace(':cancel', '');
   let output = await record({ script });
   for (let id = paused(output); id; id = paused(output)) {
     output = await record({ script, args: ['--resume', id, '--approve'] });
@@ -138,11 +147,14 @@ for (const script of saved.filter(wanted)) {
 }
 // The eval of chapter 9: three questions, checked against the real model.
 if (wanted('eval')) await record({ script: 'eval' });
+// The eval of chapter 11 adds two: is a procedure loaded when it applies, and only then?
+if (wanted('ch11:eval')) await record({ script: 'ch11:eval' });
 
 for (const folder of [
   'typescript/08-pause-and-resume',
   'typescript/09-traces-and-tests',
   'typescript/10-mcp',
+  'typescript/11-skills',
   'extras/harness-by-hand',
 ]) {
   await rm(new URL(`${folder}/runs/`, root), { recursive: true, force: true });
