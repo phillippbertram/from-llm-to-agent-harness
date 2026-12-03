@@ -1,6 +1,6 @@
-# 04 · The loop: now it is an agent
+# 04 · Anything else?
 
-Chapter 4 of the series, article: [The loop: now it is an agent](https://www.phillippbertram.de/en/blog/the-agent-loop).
+Chapter 4 of the series, article: [Anything else?](https://www.phillippbertram.de/en/blog/the-agent-loop).
 
 The round trip in a loop that runs until the model answers, with a simple cap of eight turns.
 
