@@ -20,8 +20,9 @@ const { scripts } = (await readJson('package.json')) as { scripts: Record<string
 const openai = (await readJson('node_modules/openai/package.json')) as { version: string };
 const agents = (await readJson('node_modules/@openai/agents/package.json')) as { version: string };
 
-// A script from package.json, extra arguments, and what to type when the program asks.
-type Command = { script: string; args?: string[]; answer?: string };
+// A script from package.json, extra arguments, variables set in front of the command, and what
+// to type when the program asks.
+type Command = { script: string; args?: string[]; env?: Record<string, string>; answer?: string };
 
 const cancel = 'Has my order A-1077 shipped yet? If not, please cancel it.';
 const lookup = 'My order A-1042 has not arrived yet. Where is it, and when should I expect it?';
@@ -41,6 +42,16 @@ const commands: Command[] = [
   // Chapter 4 twice: the same question can take a different route.
   { script: 'ch04' },
   { script: 'ch04' },
+  // Another question, another route: the model decides which lookups it needs.
+  { script: 'ch04', args: ['Which of my orders can I still cancel?'] },
+  // A tracking number with two digits swapped, five times. What does the model do with a bare
+  // error, and does it do the same every time?
+  ...Array.from({ length: 5 }, () => ({
+    script: 'ch04',
+    args: ['Can you check where parcel TRK-58231 is?'],
+  })),
+  // The cap lowered to two turns, so the run reaches it: the program ends with a thrown error.
+  { script: 'ch04', env: { MAX_TURNS: '2' } },
   // Chapter 5: the same question as chapter 4, now with the Agents SDK running the loop.
   { script: 'ch05' },
   // Chapter 6: an order id without its prefix, a carrier that is down, a run that is cut short.
@@ -68,7 +79,10 @@ const commands: Command[] = [
   { script: 'extra:paste', args: ['table'] },
   { script: 'extra:paste', args: ['date'] },
   { script: 'extra:paste', args: ['others'] },
+  // The same task as a workflow and as an agent, with a question the plan fits and two it does not.
   { script: 'extra:workflow' },
+  { script: 'extra:workflow', args: ['How long does delivery take?'] },
+  { script: 'extra:workflow', args: ['Which of my orders can I still cancel?'] },
 ];
 
 // `pnpm record ch01` records only the commands of that script.
@@ -101,20 +115,34 @@ const sections = [
   '',
   `Recorded with \`pnpm record\`: model \`${model}\`, openai ${openai.version}, @openai/agents ${agents.version}, Node.js ${process.version}.`,
   'Every block holds everything the command printed, stdout and stderr.',
+  'Paths in a stack trace start at the root of the repository.',
   'Where a program asked a question, the answer the recorder typed follows the prompt, as a terminal would show it.',
   'Nothing else is added or removed.',
   '',
 ];
 
+// A crash prints a stack trace with the path of this checkout. A recording shows paths from the
+// root of the repository instead.
+const checkout = fileURLToPath(root);
+const fromRoot = (text: string) =>
+  text.replaceAll(`file://${checkout}`, '').replaceAll(checkout, '');
+
 // Records one command as one section and saves the file, so a later crash loses nothing.
-async function record({ script, args = [], answer }: Command) {
-  const command = ['pnpm', script, ...args.map((arg) => (arg.includes(' ') ? `"${arg}"` : arg))];
+async function record({ script, args = [], env = {}, answer }: Command) {
+  const command = [
+    ...Object.entries(env).map(([name, value]) => `${name}=${value}`),
+    'pnpm',
+    script,
+    ...args.map((arg) => (arg.includes(' ') ? `"${arg}"` : arg)),
+  ];
   console.log(`recording ${command.join(' ')}`);
   const started = new Date();
 
   // The script is `node <arguments>`. Run the same arguments directly, without pnpm's own output.
   const nodeArgs = [...scripts[script].split(' ').slice(1), ...args];
-  const { output, result } = await capture(nodeArgs, { cwd: root, answer });
+  const captured = await capture(nodeArgs, { cwd: root, env, answer });
+  const output = fromRoot(captured.output);
+  const { result } = captured;
 
   const ticks = fence(output);
   sections.push(

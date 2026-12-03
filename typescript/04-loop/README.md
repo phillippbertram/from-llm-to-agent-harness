@@ -12,7 +12,25 @@ Needs an OpenAI API key in `.env`.
 pnpm ch04
 ```
 
-The model looks up the order, then the shipment, then answers. Run it twice: the route can differ.
+The model looks up the order, then the shipment, then answers. That takes three turns.
+
+Which lookups a question needs is the model's decision, so another question takes another route:
+
+```bash
+pnpm ch04 "Which of my orders can I still cancel?"
+```
+
+A tracking number with two digits swapped comes back as a bare error. Run it a few times: the route can differ from run to run.
+
+```bash
+pnpm ch04 "Can you check where parcel TRK-58231 is?"
+```
+
+A run stops after eight turns. `MAX_TURNS` lowers the cap, so you can see a run reach it:
+
+```bash
+MAX_TURNS=2 pnpm ch04
+```
 
 ## What changed
 

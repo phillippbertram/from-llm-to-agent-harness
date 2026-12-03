@@ -13,13 +13,13 @@
   = shop.ts
   + tools.ts
 04-loop
-  ~ index.ts  +30 -32
+  ~ index.ts  +31 -32
   = instructions.ts
   = setup.ts
   = shop.ts
   = tools.ts
 05-sdk
-  ~ index.ts  +17 -44
+  ~ index.ts  +17 -45
   = instructions.ts
   ~ setup.ts  +6 -3
   = shop.ts

@@ -16,7 +16,8 @@ const definitions = tools.map((tool): FunctionTool => ({
   strict: true,
 }));
 
-const MAX_TURNS = 8;
+// The cap on turns. `MAX_TURNS=2 pnpm ch04` lowers it, to see a run reach it.
+const MAX_TURNS = Number(process.env.MAX_TURNS) || 8;
 const input: ResponseInputItem[] = [{ role: 'user', content: question }];
 
 // The round trip from chapter 3, repeated until the model answers instead of asking for a tool.

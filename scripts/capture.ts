@@ -8,10 +8,14 @@ export type Captured = { stdout: string; stderr: string; output: string; result:
 // Runs `node <args>` to its end and returns what it printed. `output` is stdout and stderr
 // in the order they arrived. `answer` is typed whenever the program asks a yes/no question,
 // and noted in the output, where a terminal would show what was typed.
-export function capture(args: string[], options: { cwd: URL; answer?: string; timeout?: number }) {
-  const { cwd, answer, timeout = 5 * 60 * 1000 } = options;
+// `env` adds variables to the environment of the program.
+export function capture(
+  args: string[],
+  options: { cwd: URL; answer?: string; env?: Record<string, string>; timeout?: number },
+) {
+  const { cwd, answer, env, timeout = 5 * 60 * 1000 } = options;
   return new Promise<Captured>((resolve) => {
-    const child = spawn(process.execPath, args, { cwd, timeout });
+    const child = spawn(process.execPath, args, { cwd, timeout, env: { ...process.env, ...env } });
     const captured: Captured = { stdout: '', stderr: '', output: '', result: '' };
     let answered = 0;
 
