@@ -16,19 +16,19 @@ diff -ru typescript/06-errors-and-limits typescript/07-approval
 
 The series opens with a prologue without code, [Agent Smith doesn’t work here](https://www.phillippbertram.de/en/blog/from-machine-learning-to-agents), as chapter 0, and closes with a chapter without code, Where agents stand and what comes next. Chapter N always belongs to folder N.
 
-| Chapter | Article                                                                                              | Folder                                                    | Run         | API key    |
-| ------- | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ----------- | ---------- |
-| 1       | [One call later, where’s my coffee?](https://www.phillippbertram.de/en/blog/one-llm-call-one-answer) | [`01-first-call`](typescript/01-first-call)               | `pnpm ch01` | yes        |
-| 2       | Who told you that?                                                                                   | [`02-context`](typescript/02-context)                     | `pnpm ch02` | yes        |
-| 3       | Let me look that up                                                                                  | [`03-tools`](typescript/03-tools)                         | `pnpm ch03` | yes        |
-| 4       | The loop: now it is an agent                                                                         | [`04-loop`](typescript/04-loop)                           | `pnpm ch04` | yes        |
-| 5       | Somebody already wrote this loop                                                                     | [`05-sdk`](typescript/05-sdk)                             | `pnpm ch05` | yes        |
-| 6       | Errors go back to the model                                                                          | [`06-errors-and-limits`](typescript/06-errors-and-limits) | `pnpm ch06` | yes        |
-| 7       | Did you mean to cancel that?                                                                         | [`07-approval`](typescript/07-approval)                   | `pnpm ch07` | yes        |
-| 8       | Ada can wait. The process can exit.                                                                  | [`08-pause-and-resume`](typescript/08-pause-and-resume)   | `pnpm ch08` | yes        |
-| 9       | Today, a script plays the model                                                                      | [`09-traces-and-tests`](typescript/09-traces-and-tests)   | `pnpm ch09` | or offline |
-| 10      | Tools from next door                                                                                 | [`10-mcp`](typescript/10-mcp)                             | `pnpm ch10` | or offline |
-| 11      | It’s in the binder                                                                                   | [`11-skills`](typescript/11-skills)                       | `pnpm ch11` | or offline |
+| Chapter | Article                                                                                                  | Folder                                                    | Run         | API key    |
+| ------- | -------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ----------- | ---------- |
+| 1       | [One call later, where’s my coffee?](https://www.phillippbertram.de/en/blog/one-llm-call-one-answer)     | [`01-first-call`](typescript/01-first-call)               | `pnpm ch01` | yes        |
+| 2       | [Who told you that?](https://www.phillippbertram.de/en/blog/instructions-and-context)                    | [`02-context`](typescript/02-context)                     | `pnpm ch02` | yes        |
+| 3       | [Let me look that up](https://www.phillippbertram.de/en/blog/tool-calling-the-model-asks-your-code-runs) | [`03-tools`](typescript/03-tools)                         | `pnpm ch03` | yes        |
+| 4       | The loop: now it is an agent                                                                             | [`04-loop`](typescript/04-loop)                           | `pnpm ch04` | yes        |
+| 5       | Somebody already wrote this loop                                                                         | [`05-sdk`](typescript/05-sdk)                             | `pnpm ch05` | yes        |
+| 6       | Errors go back to the model                                                                              | [`06-errors-and-limits`](typescript/06-errors-and-limits) | `pnpm ch06` | yes        |
+| 7       | Did you mean to cancel that?                                                                             | [`07-approval`](typescript/07-approval)                   | `pnpm ch07` | yes        |
+| 8       | Ada can wait. The process can exit.                                                                      | [`08-pause-and-resume`](typescript/08-pause-and-resume)   | `pnpm ch08` | yes        |
+| 9       | Today, a script plays the model                                                                          | [`09-traces-and-tests`](typescript/09-traces-and-tests)   | `pnpm ch09` | or offline |
+| 10      | Tools from next door                                                                                     | [`10-mcp`](typescript/10-mcp)                             | `pnpm ch10` | or offline |
+| 11      | It’s in the binder                                                                                       | [`11-skills`](typescript/11-skills)                       | `pnpm ch11` | or offline |
 
 ### The second half by hand
 
