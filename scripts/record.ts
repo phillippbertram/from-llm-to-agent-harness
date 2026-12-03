@@ -39,6 +39,8 @@ const commands: Command[] = [
   // Chapter 3: one round trip by hand, then a question that needs no tool.
   { script: 'ch03' },
   { script: 'ch03', args: ['What is your returns policy?'] },
+  // The first run again, with the items of the first response printed as they came back.
+  { script: 'ch03', env: { SHOW_OUTPUT: '1' } },
   // Chapter 4 twice: the same question can take a different route.
   { script: 'ch04' },
   { script: 'ch04' },

@@ -14,6 +14,12 @@ pnpm ch03
 
 Two requests. If the model then asks for a second tool, nobody runs it.
 
+To see what the model sent back, word for word, print the items of the first response:
+
+```bash
+SHOW_OUTPUT=1 pnpm ch03
+```
+
 ## What changed
 
 This folder is a full copy of `02-context` plus this chapter's changes. See them with:

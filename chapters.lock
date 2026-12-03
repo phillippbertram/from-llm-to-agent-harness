@@ -7,13 +7,13 @@
   = setup.ts
   + shop.ts
 03-tools
-  ~ index.ts  +46 -21
+  ~ index.ts  +48 -21
   ~ instructions.ts  +15 -1
   = setup.ts
   = shop.ts
   + tools.ts
 04-loop
-  ~ index.ts  +31 -32
+  ~ index.ts  +31 -34
   = instructions.ts
   = setup.ts
   = shop.ts

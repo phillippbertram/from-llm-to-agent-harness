@@ -21,6 +21,8 @@ const input: ResponseInputItem[] = [{ role: 'user', content: question }];
 // Request 1: the model answers, or it asks for a tool.
 const first = await client.responses.create({ model, instructions, input, tools: definitions });
 console.log(`request 1 (${first.usage?.input_tokens} input tokens)`);
+// SHOW_OUTPUT=1 prints the items that came back, word for word.
+if (process.env.SHOW_OUTPUT) console.log(JSON.stringify(first.output, null, 2));
 const calls = first.output.filter((item) => item.type === 'function_call');
 if (calls.length === 0) {
   console.log(first.output_text);
