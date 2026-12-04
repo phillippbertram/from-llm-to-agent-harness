@@ -69,13 +69,14 @@ The Agents SDK sends a trace of every run to OpenAI unless you turn that off. Th
 
 Demos that the articles mention but that are not chapters of their own:
 
-| Folder                                                 | Run                   | What it shows                                                                                            |
-| ------------------------------------------------------ | --------------------- | -------------------------------------------------------------------------------------------------------- |
-| [`extras/knowledge-cutoff`](extras/knowledge-cutoff)   | `pnpm extra:cutoff`   | The same question twice: from the model's training alone, and with the built-in web search tool.         |
-| [`extras/conversation`](extras/conversation)           | `pnpm extra:chat`     | A follow-up question with and without the earlier messages: a model keeps nothing between two requests.  |
-| [`extras/paste-everything`](extras/paste-everything)   | `pnpm extra:paste`    | Chapter 2 with too much or too little in the request: a whole order table, no date, other customers.     |
-| [`extras/workflow-vs-agent`](extras/workflow-vs-agent) | `pnpm extra:workflow` | The same task twice: once the code decides the steps (workflow), once the model decides (agent).         |
-| [`extras/harness-by-hand`](extras/harness-by-hand)     | `pnpm extra:harness`  | Chapters 5 to 9 without a library: a small harness with limits, approval, saved runs, tests and an eval. |
+| Folder                                                 | Run                   | What it shows                                                                                                            |
+| ------------------------------------------------------ | --------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| [`extras/knowledge-cutoff`](extras/knowledge-cutoff)   | `pnpm extra:cutoff`   | The same question twice: from the model's training alone, and with the built-in web search tool.                         |
+| [`extras/conversation`](extras/conversation)           | `pnpm extra:chat`     | A follow-up question with and without the earlier messages: a model keeps nothing between two requests.                  |
+| [`extras/sdk-chat`](extras/sdk-chat)                   | `pnpm extra:sdk-chat` | Chapter 5 as a chat in the terminal: each message is one run, and `result.history` carries the conversation to the next. |
+| [`extras/paste-everything`](extras/paste-everything)   | `pnpm extra:paste`    | Chapter 2 with too much or too little in the request: a whole order table, no date, other customers.                     |
+| [`extras/workflow-vs-agent`](extras/workflow-vs-agent) | `pnpm extra:workflow` | The same task twice: once the code decides the steps (workflow), once the model decides (agent).                         |
+| [`extras/harness-by-hand`](extras/harness-by-hand)     | `pnpm extra:harness`  | Chapters 5 to 9 without a library: a small harness with limits, approval, saved runs, tests and an eval.                 |
 
 Every demo with a command needs an API key, except `extras/harness-by-hand` with `--offline`. The web search is billed per call.
 

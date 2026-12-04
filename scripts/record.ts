@@ -86,6 +86,8 @@ const commands: Command[] = [
   ...Array.from({ length: 5 }, () => ({ script: 'ch12', args: ['--poisoned-scan', lookup] })),
   { script: 'extra:cutoff' },
   { script: 'extra:chat' },
+  // Chapter 5: two messages in one conversation. The second run gets the history of the first.
+  { script: 'extra:sdk-chat', args: [lookup, 'And what was in that parcel?'] },
   // Chapter 2, where pasting everything stops working: the whole order table, no date, other customers.
   { script: 'extra:paste', args: ['table'] },
   { script: 'extra:paste', args: ['date'] },
