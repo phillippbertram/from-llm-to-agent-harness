@@ -1,0 +1,8 @@
+  → getOrder({"id":"A-1050"})
+  ← {"error":"Unknown order \"A-1050\". Use one of: A-0981, A-1042, A-1077."}
+  → cancelOrder({"id":"A-1050"})
+  ← {"error":"Unknown order \"A-1050\". Use one of: A-0981, A-1042, A-1077."}
+
+I could not find an order A-1050 among your orders.
+
+3 requests, 0 input tokens, 0 output tokens

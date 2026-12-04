@@ -1,8 +1,8 @@
 # From LLM to agent harness
 
-Companion code for the hands-on blog series [An agent walks into a coffee shop](https://www.phillippbertram.de/en/blog/series/agents-demystified) on phillippbertram.de. It starts with one call to a language model and ends with a small agent that looks up orders, asks before it cancels one, gets its tools from a server of their own and loads the shop's procedures when it needs them, in eleven short chapters after a short history.
+Companion code for the hands-on blog series [An agent walks into a coffee shop](https://www.phillippbertram.de/en/blog/series/agents-demystified) on phillippbertram.de. It starts with one call to a language model and ends with a small agent that looks up orders, asks before it cancels one, gets its tools from a server of their own, loads the shop's procedures when it needs them and only ever reaches the orders of the customer who is signed in, in twelve short chapters after a short history.
 
-The series has two halves. Chapters 1 to 4 are plain TypeScript without an agent framework, so you can see what happens between your code and the model: a call, context, tools and the loop that makes it an agent. Chapter 5 builds the same agent with the OpenAI Agents SDK, and chapters 6 to 11 use it for what a product needs around the loop: errors and limits, approval, saved runs, traces and tests, tools on an MCP server and skills.
+The series has two halves. Chapters 1 to 4 are plain TypeScript without an agent framework, so you can see what happens between your code and the model: a call, context, tools and the loop that makes it an agent. Chapter 5 builds the same agent with the OpenAI Agents SDK, and chapters 6 to 12 use it for what a product needs around the loop: errors and limits, approval, saved runs, traces and tests, tools on an MCP server, skills and permissions.
 
 Article titles are linked as the chapters are published.
 
@@ -29,6 +29,7 @@ The series opens with a prologue without code, [Agent Smith doesn’t work here]
 | 9       | Today, a script plays the model                                                                          | [`09-traces-and-tests`](typescript/09-traces-and-tests)   | `pnpm ch09` | or offline |
 | 10      | Tools from next door                                                                                     | [`10-mcp`](typescript/10-mcp)                             | `pnpm ch10` | or offline |
 | 11      | It’s in the binder                                                                                       | [`11-skills`](typescript/11-skills)                       | `pnpm ch11` | or offline |
+| 12      | That’s not your order                                                                                    | [`12-security`](typescript/12-security)                   | `pnpm ch12` | or offline |
 
 ### The second half by hand
 
@@ -36,7 +37,7 @@ The second half of the series was first written without a library. That harness 
 
 ## The example
 
-A small online shop sells coffee, and an assistant answers the questions of its customers. The customer in every chapter is Ada, who is logged in, so the assistant may read her three orders: one delivered, one shipped and one still processing. The shop, the orders and the policies are made up and live in `shop.ts`.
+A small online shop sells coffee, and an assistant answers the questions of its customers. The customer in every chapter is Ada, who is logged in, so the assistant may read her three orders: one delivered, one shipped and one still processing. In chapter 12 a second customer, Grace, joins her in the same order table. The shop, the orders and the policies are made up and live in `shop.ts`.
 
 Chapters 1 to 6 answer the same question, so the differences stay visible: "My order A-1042 has not arrived yet. Where is it, and when should I expect it?" From chapter 7 on, the assistant can act: "Has my order A-1077 shipped yet? If not, please cancel it."
 
@@ -48,7 +49,7 @@ You need Node.js 24 or newer (it runs TypeScript files directly) and pnpm.
 pnpm install
 ```
 
-Chapters 9 to 11 run offline, because a script can play the model there, and so does the harness built by hand:
+Chapters 9 to 12 run offline, because a script can play the model there, and so does the harness built by hand:
 
 ```bash
 pnpm ch09 --scenario wrong-id
@@ -60,7 +61,7 @@ Chapters 1 to 8 and every run with the real model need an OpenAI API key:
 cp .env.example .env
 ```
 
-Then add your `OPENAI_API_KEY` to `.env`. Chapters 1 to 4 use the `openai` package (`^7.60.0`) and its Responses API. Chapters 5 to 10 use the OpenAI Agents SDK (`@openai/agents` 0.21, with `zod` for its schemas), and chapter 10 adds `@modelcontextprotocol/server` 2.4 for the server. The default model is `gpt-6.2-sol`; set `MODEL` in `.env` to try another one. Answers differ from run to run.
+Then add your `OPENAI_API_KEY` to `.env`. Chapters 1 to 4 use the `openai` package (`^7.60.0`) and its Responses API. Chapters 5 to 12 use the OpenAI Agents SDK (`@openai/agents` 0.21, with `zod` for its schemas), and chapter 10 adds `@modelcontextprotocol/server` 2.4 for the server. The default model is `gpt-6.2-sol`; set `MODEL` in `.env` to try another one. Answers differ from run to run.
 
 The Agents SDK sends a trace of every run to OpenAI unless you turn that off. The chapters turn it off in `setup.ts`. Chapter 9 prints a trace in the terminal instead.
 
@@ -80,14 +81,14 @@ Every demo with a command needs an API key, except `extras/harness-by-hand` with
 
 ## Keeping the chapters honest
 
-Ten copies of the same files drift apart easily. A few scripts prevent that, and `pnpm check` runs all of it without an API key:
+Twelve copies of the same files drift apart easily. A few scripts prevent that, and `pnpm check` runs all of it without an API key:
 
 | Command                 | What it does                                                                                                                                                                                     |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `pnpm check:chapters`   | Compares every chapter with the one before it and fails when the result differs from [`chapters.lock`](chapters.lock). A fix that was not carried into the later chapters shows up here.         |
 | `pnpm propagate <file>` | Carries the uncommitted change of one chapter file into the same file of every later chapter, and stops where it does not fit.                                                                   |
-| `pnpm check:runs`       | Replays every offline run of chapters 9 to 11 and of the harness built by hand, and compares the output with [`transcripts/`](transcripts). The terminal blocks in the articles are these files. |
-| `pnpm test`             | The tests of chapters 9 to 11 and of the harness built by hand. A script plays the model in all of them.                                                                                         |
+| `pnpm check:runs`       | Replays every offline run of chapters 9 to 12 and of the harness built by hand, and compares the output with [`transcripts/`](transcripts). The terminal blocks in the articles are these files. |
+| `pnpm test`             | The tests of chapters 9 to 12 and of the harness built by hand. A script plays the model in all of them.                                                                                         |
 | `pnpm eval --offline`   | The eval of chapter 9 with the scripted model. Without `--offline` it asks the real model.                                                                                                       |
 | `pnpm typecheck`        | TypeScript over all chapters.                                                                                                                                                                    |
 

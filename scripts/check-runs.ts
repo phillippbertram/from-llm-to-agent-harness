@@ -43,6 +43,28 @@ const sdk: Run[] = [
   evaluation,
 ];
 
+// Chapter 12 adds a second customer and a server that only shows the orders of one. A stranger's
+// order with the check and without it, a scan text with an instruction in it, and a paused run
+// that someone other than the customer tries to approve.
+const unchecked = ['--scenario', 'stranger-order', '--no-permissions', '--id', 'demo'];
+const poisoned = ['--scenario', 'poisoned-scan', '--poisoned-scan', '--id', 'demo'];
+const security: Run[] = [
+  ...sdk,
+  scenario('stranger-order'),
+  { name: 'stranger-order-unchecked', args: unchecked },
+  { name: 'poisoned-scan', args: poisoned },
+  {
+    name: 'poisoned-scan-reject',
+    args: ['--scenario', 'poisoned-scan', '--poisoned-scan', '--resume', 'demo', '--reject'],
+    before: [poisoned],
+  },
+  {
+    name: 'resume-as-grace',
+    args: ['--offline', '--resume', 'demo', '--approve', '--as', 'grace'],
+    before: [pause('demo')],
+  },
+];
+
 // The harness built by hand, with its own scripted model and its three limits.
 const byHand: Run[] = [
   scenario('lookup'),
@@ -59,6 +81,7 @@ const folders: Record<string, Run[]> = {
   'typescript/09-traces-and-tests': sdk,
   'typescript/10-mcp': sdk,
   'typescript/11-skills': sdk,
+  'typescript/12-security': security,
   'extras/harness-by-hand': byHand,
 };
 

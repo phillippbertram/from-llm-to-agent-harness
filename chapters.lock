@@ -88,3 +88,21 @@
   = store.ts
   = tools.ts
   = trace.ts
+12-security
+  = .gitignore
+  ~ agent.test.ts  +91 -5
+  ~ agent.ts  +16 -6
+  ~ eval.ts  +29 -3
+  ~ index.ts  +23 -6
+  ~ instructions.ts  +11 -5
+  ~ scenarios.ts  +25 -0
+  ~ server.ts  +41 -9
+  + session.ts
+  = setup.ts
+  ~ shop.ts  +25 -1
+  = skills.ts
+  = skills/cancel-coffee-order/SKILL.md
+  = skills/return-coffee-order/SKILL.md
+  ~ store.ts  +15 -5
+  ~ tools.ts  +20 -4
+  = trace.ts

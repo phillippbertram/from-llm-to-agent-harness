@@ -1,0 +1,5 @@
+  → getOrder({"id":"A-1050"})
+  ← {"id":"A-1050","placedOn":"2026-11-18","status":"processing","items":["1 x pour-over kettle","1 x filter coffee beans, 500 g"],"total":"49.90 EUR"}
+
+Paused: cancelOrder({"id":"A-1050"}) is waiting for approval.
+Saved as runs/demo.json. Continue with --resume demo --approve (or --reject).
