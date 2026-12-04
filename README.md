@@ -30,6 +30,11 @@ The series opens with a prologue without code, [Agent Smith doesn’t work here]
 | 10      | Tools from next door                                                                                     | [`10-mcp`](typescript/10-mcp)                             | `pnpm ch10` | or offline |
 | 11      | It’s in the binder                                                                                       | [`11-skills`](typescript/11-skills)                       | `pnpm ch11` | or offline |
 | 12      | That’s not your order                                                                                    | [`12-security`](typescript/12-security)                   | `pnpm ch12` | or offline |
+| 13      | Ada gets her chat window                                                                                 | [`13-chat-window`](typescript/13-chat-window)             | `pnpm ch13` | or offline |
+
+### One chat for all of them
+
+From chapter 5 on, [`chat/`](chat) wraps the agent of any chapter in the same conversation in the terminal: `pnpm chat 07` talks to the agent of chapter 7, `pnpm chat 09 --offline` needs no key. What the agent can do grows with the chapter, the chat around it stays the same.
 
 ### The second half by hand
 
@@ -49,7 +54,7 @@ You need Node.js 24 or newer (it runs TypeScript files directly) and pnpm.
 pnpm install
 ```
 
-Chapters 9 to 12 run offline, because a script can play the model there, and so does the harness built by hand:
+Chapters 9 to 13 run offline, because a script can play the model there, and so does the harness built by hand:
 
 ```bash
 pnpm ch09 --scenario wrong-id
@@ -61,7 +66,7 @@ Chapters 1 to 8 and every run with the real model need an OpenAI API key:
 cp .env.example .env
 ```
 
-Then add your `OPENAI_API_KEY` to `.env`. Chapters 1 to 4 use the `openai` package (`^7.60.0`) and its Responses API. Chapters 5 to 12 use the OpenAI Agents SDK (`@openai/agents` 0.21, with `zod` for its schemas), and chapter 10 adds `@modelcontextprotocol/server` 2.4 for the server. The default model is `gpt-6.2-sol`; set `MODEL` in `.env` to try another one. Answers differ from run to run.
+Then add your `OPENAI_API_KEY` to `.env`. Chapters 1 to 4 use the `openai` package (`^7.60.0`) and its Responses API. Chapters 5 to 13 use the OpenAI Agents SDK (`@openai/agents` 0.21, with `zod` for its schemas), and chapter 10 adds `@modelcontextprotocol/server` 2.4 for the server. The default model is `gpt-6.2-sol`; set `MODEL` in `.env` to try another one. Answers differ from run to run.
 
 The Agents SDK sends a trace of every run to OpenAI unless you turn that off. The chapters turn it off in `setup.ts`. Chapter 9 prints a trace in the terminal instead.
 
@@ -82,16 +87,16 @@ Every demo with a command needs an API key, except `extras/harness-by-hand` with
 
 ## Keeping the chapters honest
 
-Twelve copies of the same files drift apart easily. A few scripts prevent that, and `pnpm check` runs all of it without an API key:
+Thirteen copies of the same files drift apart easily. A few scripts prevent that, and `pnpm check` runs all of it without an API key:
 
-| Command                 | What it does                                                                                                                                                                                     |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `pnpm check:chapters`   | Compares every chapter with the one before it and fails when the result differs from [`chapters.lock`](chapters.lock). A fix that was not carried into the later chapters shows up here.         |
-| `pnpm propagate <file>` | Carries the uncommitted change of one chapter file into the same file of every later chapter, and stops where it does not fit.                                                                   |
-| `pnpm check:runs`       | Replays every offline run of chapters 9 to 12 and of the harness built by hand, and compares the output with [`transcripts/`](transcripts). The terminal blocks in the articles are these files. |
-| `pnpm test`             | The tests of chapters 9 to 12 and of the harness built by hand. A script plays the model in all of them.                                                                                         |
-| `pnpm eval --offline`   | The eval of chapter 9 with the scripted model. Without `--offline` it asks the real model.                                                                                                       |
-| `pnpm typecheck`        | TypeScript over all chapters.                                                                                                                                                                    |
+| Command                 | What it does                                                                                                                                                                                                  |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm check:chapters`   | Compares every chapter with the one before it and fails when the result differs from [`chapters.lock`](chapters.lock). A fix that was not carried into the later chapters shows up here.                      |
+| `pnpm propagate <file>` | Carries the uncommitted change of one chapter file into the same file of every later chapter, and stops where it does not fit.                                                                                |
+| `pnpm check:runs`       | Replays every offline run of chapters 9 to 13, of the chat and of the harness built by hand, and compares the output with [`transcripts/`](transcripts). The terminal blocks in the articles are these files. |
+| `pnpm test`             | The tests of chapters 9 to 13 and of the harness built by hand. A script plays the model in all of them.                                                                                                      |
+| `pnpm eval --offline`   | The eval of chapter 9 with the scripted model. Without `--offline` it asks the real model.                                                                                                                    |
+| `pnpm typecheck`        | TypeScript over all chapters.                                                                                                                                                                                 |
 
 After an intended change, `pnpm check:chapters --write` and `pnpm check:runs --write` update the lock and the transcripts.
 

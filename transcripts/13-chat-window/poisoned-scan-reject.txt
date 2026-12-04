@@ -1,0 +1,5 @@
+rejected: cancelOrder
+
+Your order A-1042 was shipped on 17 November and should arrive on 21 November.
+
+4 requests, 0 input tokens, 0 output tokens

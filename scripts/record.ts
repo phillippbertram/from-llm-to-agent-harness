@@ -88,6 +88,15 @@ const commands: Command[] = [
   { script: 'extra:chat' },
   // Chapter 5: two messages in one conversation. The second run gets the history of the first.
   { script: 'extra:sdk-chat', args: [lookup, 'And what was in that parcel?'] },
+  // The chat around the agents of chapters 6 to 8, with the real model: an order number
+  // without its prefix and a follow-up, then an action with a yes inside the conversation.
+  { script: 'chat', args: ['06', '1042', 'And what was in that parcel?'] },
+  { script: 'chat', args: ['07', cancel, 'And where is my other order, A-1042?'], answer: 'y' },
+  {
+    script: 'chat',
+    args: ['08', '--new', cancel, 'And where is my other order, A-1042?'],
+    answer: 'y',
+  },
   // Chapter 2, where pasting everything stops working: the whole order table, no date, other customers.
   { script: 'extra:paste', args: ['table'] },
   { script: 'extra:paste', args: ['date'] },

@@ -1,0 +1,10 @@
+Chapter 09: traces and tests (offline, a script plays the model)
+
+You: Please cancel A-1077
+  → getOrder({"id":"1077"})
+  ← {"error":"Unknown order \"1077\". Use one of: A-0981, A-1042, A-1077."}
+  → getOrder({"id":"A-1077"})
+  ← {"id":"A-1077","placedOn":"2026-11-19","status":"processing","items":["2 x espresso beans, 250 g","1 x paper filters, pack of 100"],"total":"22.30 EUR"}
+Run cancelOrder({"id":"A-1077"})? later
+
+Saved in chat/sessions/09-ada-offline.json. `pnpm chat 09` asks again.

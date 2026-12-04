@@ -1,0 +1,10 @@
+  → getOrder({"id":"1042"})
+  ← {"error":"Unknown order \"1042\". Use one of: A-0981, A-1042, A-1077."}
+  → getOrder({"id":"A-1042"})
+  ← {"id":"A-1042","placedOn":"2026-11-14","status":"shipped","shippedOn":"2026-11-17","trackingId":"TRK-58213","items":["1 x hand grinder","1 x espresso beans, 1 kg","1 x paper filters, pack of 100"],"total":"88.40 EUR"}
+  → trackShipment({"trackingId":"TRK-58213"})
+  ← {"trackingId":"TRK-58213","lastScan":"regional sorting centre","expectedDelivery":"2026-11-21"}
+
+Your order A-1042 was shipped on 17 November and should arrive on 21 November. The carrier last scanned it at the regional sorting centre.
+
+4 requests, 0 input tokens, 0 output tokens

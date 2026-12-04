@@ -106,3 +106,28 @@
   ~ store.ts  +15 -5
   ~ tools.ts  +20 -4
   = trace.ts
+13-chat-window
+  = .gitignore
+  = agent.test.ts
+  = agent.ts
+  + endpoint.test.ts
+  + endpoint.ts
+  = eval.ts
+  = index.ts
+  = instructions.ts
+  = scenarios.ts
+  = server.ts
+  = session.ts
+  = setup.ts
+  = shop.ts
+  = skills.ts
+  = skills/cancel-coffee-order/SKILL.md
+  = skills/return-coffee-order/SKILL.md
+  = store.ts
+  = tools.ts
+  = trace.ts
+  + tui.ts
+  + web/index.html
+  + web/main.tsx
+  + web/style.css
+  + web/vite.config.ts

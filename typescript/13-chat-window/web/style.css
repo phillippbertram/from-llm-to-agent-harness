@@ -1,0 +1,134 @@
+:root {
+  color-scheme: dark;
+  --night: #121110;
+  --frame: #2c2925;
+  --bone: #ece7dd;
+  --stone: #a09a8f;
+  --copper: #d98350;
+  font-family: system-ui, sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--bone);
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 1px;
+  height: 100vh;
+  background: var(--frame);
+}
+section,
+aside {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 1.25rem;
+  background: var(--night);
+}
+h1,
+h2 {
+  margin: 0 0 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--copper);
+}
+ol {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+.messages li {
+  max-width: 85%;
+  margin-bottom: 0.75rem;
+}
+.messages li:empty {
+  display: none;
+}
+.messages p {
+  margin: 0;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--frame);
+  border-radius: 0.9rem;
+  line-height: 1.5;
+}
+.messages .user {
+  margin-left: auto;
+}
+.messages .user p {
+  border-color: var(--bone);
+  background: var(--bone);
+  color: var(--night);
+}
+.approval {
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--copper);
+  border-radius: 0.9rem;
+}
+.approval p {
+  margin-bottom: 0.6rem;
+  padding: 0;
+  border: 0;
+}
+.approval button + button {
+  margin-left: 0.5rem;
+}
+code {
+  font-family: ui-monospace, monospace;
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+.events li {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.6rem 0 0.6rem 0.85rem;
+  border-left: 2px solid var(--copper);
+  white-space: pre-wrap;
+}
+.events .result {
+  color: var(--stone);
+}
+form {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+input {
+  flex: 1;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--frame);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+button {
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--bone);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--bone);
+  font: inherit;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.error {
+  color: var(--copper);
+}
+@media (max-width: 720px) {
+  main {
+    grid-template-columns: 1fr;
+    grid-template-rows: 3fr 2fr;
+  }
+}

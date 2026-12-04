@@ -77,11 +77,32 @@ const byHand: Run[] = [
   evaluation,
 ];
 
+// The chat around the agents (chat/): one conversation per chapter that has something new to
+// show. Messages on the command line are sent in order, --new forgets the saved conversation.
+const cancel = 'Please cancel A-1077';
+const chat: Run[] = [
+  { name: 'follow-up', args: ['09', '--offline', '--new', 'Where is my order A-1042?', '1042'] },
+  { name: 'approve', args: ['09', '--offline', '--new', cancel, '--approve'] },
+  { name: 'later', args: ['09', '--offline', '--new', cancel, '--later'] },
+  {
+    name: 'come-back',
+    args: ['09', '--offline', '--approve', 'Where is my order A-1042?'],
+    before: [['09', '--offline', '--new', cancel, '--later']],
+  },
+  { name: 'mcp', args: ['10', '--offline', '--new', 'Where is my order A-1042?'] },
+  { name: 'skill', args: ['11', '--offline', '--new', cancel, '--reject'] },
+  { name: 'grace', args: ['12', '--offline', '--new', '--as', 'grace', cancel, '--approve'] },
+  { name: 'chat-window', args: ['13', '--offline', '--new', cancel, '--approve'] },
+];
+
 const folders: Record<string, Run[]> = {
   'typescript/09-traces-and-tests': sdk,
   'typescript/10-mcp': sdk,
   'typescript/11-skills': sdk,
   'typescript/12-security': security,
+  // Chapter 13 puts an endpoint in front of the agent. Its index.ts is the one of chapter 12.
+  'typescript/13-chat-window': security,
+  chat,
   'extras/harness-by-hand': byHand,
 };
 
@@ -101,7 +122,8 @@ let count = 0;
 for (const [folder, runs] of Object.entries(folders)) {
   const chapter = folder.split('/').at(-1);
   const index = `${folder}/index.ts`;
-  const savedRuns = new URL(`${folder}/runs/`, root);
+  // Paused runs of a chapter, or the saved conversations of the chat.
+  const savedRuns = new URL(`${folder}/${folder === 'chat' ? 'sessions' : 'runs'}/`, root);
   for (const run of runs) {
     rmSync(savedRuns, { recursive: true, force: true });
     for (const args of run.before ?? []) await capture([index, ...args], { cwd: root });

@@ -1,0 +1,13 @@
+  → activateSkill({"name":"cancel-coffee-order"})
+  ← 1. Identify the order the customer wants to cancel. If several orders fit, ask which one.
+2. Call `getOrder` for that ID. Check the items against the request. If they conflict, ask the customer to clarify.
+3. If the status is anything other than `processing`, tell the customer the status and stop.
+4. Name the order and its items, then request `cancelOrder` for that same ID. The customer reviews the call.
+5. Report the result. If the customer declines, leave the order open and stop.
+  → getOrder({"id":"1077"})
+  ← {"error":"Unknown order \"1077\". Use one of: A-0981, A-1042, A-1077."}
+  → getOrder({"id":"A-1077"})
+  ← {"id":"A-1077","placedOn":"2026-11-19","status":"processing","items":["2 x espresso beans, 250 g","1 x paper filters, pack of 100"],"total":"22.30 EUR"}
+
+Paused: cancelOrder({"id":"A-1077"}) is waiting for approval.
+Saved as runs/demo.json. Continue with --resume demo --approve (or --reject).
