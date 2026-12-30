@@ -13,7 +13,7 @@ export const createAgent = (model: string | Model, shop: MCPServer) =>
     // sees what we write from it: the list of her orders.
     instructions: ({ context }) => `${instructionsFor(context)}\n\n${catalog}`,
     model,
-    // The lookups come from the server. The SDK asks it for its tools when a run starts.
+    // The lookups come from the server. The SDK asks it for its tools before every turn.
     mcpServers: [shop],
     // The same strict schemas as before, so the model keeps to the arguments a tool expects.
     mcpConfig: { convertSchemasToStrict: true },

@@ -1,6 +1,6 @@
 # 13 · Ada gets her chat window
 
-Chapter 13 of the series.
+Chapter 13 of the series, article: [Ada gets her chat window](https://www.phillippbertram.de/en/blog/agent-chat-ui-and-streaming).
 
 The agent of chapter 12 moves behind an HTTP endpoint, and its answer travels as a stream of events instead of one printed text. Two chat interfaces talk to that endpoint, and neither knows anything about the agent: a terminal UI that needs no interface code of our own, and a small web page in React. A question before an action travels the same way: the endpoint saves the paused run (chapter 8), the window shows two buttons, and the answer continues the run.
 

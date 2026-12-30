@@ -59,7 +59,7 @@
   + trace.ts
 10-mcp
   = .gitignore
-  ~ agent.test.ts  +46 -16
+  ~ agent.test.ts  +46 -22
   ~ agent.ts  +14 -4
   ~ eval.ts  +4 -1
   ~ index.ts  +19 -4

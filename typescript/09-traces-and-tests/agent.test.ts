@@ -40,9 +40,18 @@ test('scenario wrong-id: a tool error goes back to the model, which corrects its
 test('scenario bad-arguments: no broken call reaches a tool, and the turn limit ends the run', async () => {
   const result = await start(scenarios['bad-arguments']);
   // A wrong type and a wrong key fail the schema. Broken JSON fails before that.
-  assert.match(results(result)[0], /do not match the schema/);
-  assert.match(results(result)[1], /do not match the schema/);
-  assert.match(results(result)[2], /valid JSON/);
+  assert.equal(
+    results(result)[0],
+    'The arguments do not match the schema of this tool. Check their names and types.',
+  );
+  assert.equal(
+    results(result)[1],
+    'The arguments do not match the schema of this tool. Check their names and types.',
+  );
+  assert.equal(
+    results(result)[2],
+    'An error occurred while parsing tool arguments. Please try again with valid JSON.',
+  );
   assert.equal(result.finalOutput, SORRY);
 });
 
@@ -56,7 +65,7 @@ test('scenario endless: the run stops at the turn limit, with a reason and an an
 
 test('scenario unknown-tool: a tool that does not exist comes back as an error', async () => {
   const result = await start(scenarios['unknown-tool']);
-  assert.match(results(result)[0], /not found/);
+  assert.equal(results(result)[0], "Tool 'findOrder' not found.");
   assert.equal(results(result)[1].id, 'A-1042');
 });
 

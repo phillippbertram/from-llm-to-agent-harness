@@ -1,0 +1,20 @@
+data: {"type":"start","messageId":"message-7b78d7a5-6a8a-4060-a349-136f964c8ab5"}
+
+data: {"type":"tool-input-available","toolCallId":"call_4_6","toolName":"cancelOrder","input":{"id":"A-1077"},"dynamic":true}
+
+data: {"type":"tool-output-available","toolCallId":"call_4_6","output":{"cancelled":true,"id":"A-1077"},"dynamic":true}
+
+data: {"type":"start-step"}
+
+data: {"type":"text-start","id":"text-fb9cec2f-a253-4da9-a84f-b88aeff74555"}
+
+data: {"type":"text-delta","id":"text-fb9cec2f-a253-4da9-a84f-b88aeff74555","delta":"No, order A-1077 had not shipped yet. It is now cancelled, free of charge."}
+
+data: {"type":"text-end","id":"text-fb9cec2f-a253-4da9-a84f-b88aeff74555"}
+
+data: {"type":"finish-step"}
+
+data: {"type":"finish","finishReason":"stop"}
+
+data: [DONE]
+

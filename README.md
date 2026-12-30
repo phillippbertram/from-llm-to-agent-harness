@@ -14,27 +14,27 @@ Every chapter has its own folder with a finished, runnable state. A folder is a 
 diff -ru typescript/06-errors-and-limits typescript/07-approval
 ```
 
-The series opens with a prologue without code, [Agent Smith doesn’t work here](https://www.phillippbertram.de/en/blog/from-machine-learning-to-agents), as chapter 0, and closes with a chapter without code, Where agents stand and what comes next. Chapter N always belongs to folder N.
+The series opens with a prologue without code, [Agent Smith doesn’t work here](https://www.phillippbertram.de/en/blog/what-is-an-ai-agent), as chapter 0, and closes with a chapter without code, [Here’s your receipt](https://www.phillippbertram.de/en/blog/agent-harness-recap-and-outlook). Chapter N always belongs to folder N.
 
-| Chapter | Article                                                                                                  | Folder                                                    | Run         | API key    |
-| ------- | -------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ----------- | ---------- |
-| 1       | [One call later, where’s my coffee?](https://www.phillippbertram.de/en/blog/one-llm-call-one-answer)     | [`01-first-call`](typescript/01-first-call)               | `pnpm ch01` | yes        |
-| 2       | [Who told you that?](https://www.phillippbertram.de/en/blog/instructions-and-context)                    | [`02-context`](typescript/02-context)                     | `pnpm ch02` | yes        |
-| 3       | [Let me look that up](https://www.phillippbertram.de/en/blog/tool-calling-the-model-asks-your-code-runs) | [`03-tools`](typescript/03-tools)                         | `pnpm ch03` | yes        |
-| 4       | Anything else?                                                                                           | [`04-loop`](typescript/04-loop)                           | `pnpm ch04` | yes        |
-| 5       | Somebody already wrote this loop                                                                         | [`05-sdk`](typescript/05-sdk)                             | `pnpm ch05` | yes        |
-| 6       | Errors go back to the model                                                                              | [`06-errors-and-limits`](typescript/06-errors-and-limits) | `pnpm ch06` | yes        |
-| 7       | Did you mean to cancel that?                                                                             | [`07-approval`](typescript/07-approval)                   | `pnpm ch07` | yes        |
-| 8       | Ada can wait. The process can exit.                                                                      | [`08-pause-and-resume`](typescript/08-pause-and-resume)   | `pnpm ch08` | yes        |
-| 9       | Today, a script plays the model                                                                          | [`09-traces-and-tests`](typescript/09-traces-and-tests)   | `pnpm ch09` | or offline |
-| 10      | Tools from next door                                                                                     | [`10-mcp`](typescript/10-mcp)                             | `pnpm ch10` | or offline |
-| 11      | It’s in the binder                                                                                       | [`11-skills`](typescript/11-skills)                       | `pnpm ch11` | or offline |
-| 12      | That’s not your order                                                                                    | [`12-security`](typescript/12-security)                   | `pnpm ch12` | or offline |
-| 13      | Ada gets her chat window                                                                                 | [`13-chat-window`](typescript/13-chat-window)             | `pnpm ch13` | or offline |
+| Chapter | Article                                                                                                 | Folder                                                    | Run         | API key    |
+| ------- | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ----------- | ---------- |
+| 1       | [Where’s my order?](https://www.phillippbertram.de/en/blog/one-llm-call-one-answer)                     | [`01-first-call`](typescript/01-first-call)               | `pnpm ch01` | yes        |
+| 2       | [Who told you that?](https://www.phillippbertram.de/en/blog/instructions-and-context)                   | [`02-context`](typescript/02-context)                     | `pnpm ch02` | yes        |
+| 3       | [Let me look that up](https://www.phillippbertram.de/en/blog/llm-tool-calling)                          | [`03-tools`](typescript/03-tools)                         | `pnpm ch03` | yes        |
+| 4       | [Anything else?](https://www.phillippbertram.de/en/blog/the-agent-loop)                                 | [`04-loop`](typescript/04-loop)                           | `pnpm ch04` | yes        |
+| 5       | [Somebody already wrote this loop](https://www.phillippbertram.de/en/blog/agent-harness-and-sdk)        | [`05-sdk`](typescript/05-sdk)                             | `pnpm ch05` | yes        |
+| 6       | [Return to sender](https://www.phillippbertram.de/en/blog/agent-tool-errors-and-turn-limits)            | [`06-errors-and-limits`](typescript/06-errors-and-limits) | `pnpm ch06` | yes        |
+| 7       | [Did you mean to cancel that?](https://www.phillippbertram.de/en/blog/human-approval-for-agent-actions) | [`07-approval`](typescript/07-approval)                   | `pnpm ch07` | yes        |
+| 8       | [We’ll hold that for you](https://www.phillippbertram.de/en/blog/agent-state-and-long-conversations)    | [`08-pause-and-resume`](typescript/08-pause-and-resume)   | `pnpm ch08` | yes        |
+| 9       | [Today, a script plays the model](https://www.phillippbertram.de/en/blog/agent-traces-tests-and-evals)  | [`09-traces-and-tests`](typescript/09-traces-and-tests)   | `pnpm ch09` | or offline |
+| 10      | [Tools from next door](https://www.phillippbertram.de/en/blog/tools-from-an-mcp-server)                 | [`10-mcp`](typescript/10-mcp)                             | `pnpm ch10` | or offline |
+| 11      | [It’s in the binder](https://www.phillippbertram.de/en/blog/agent-skills)                               | [`11-skills`](typescript/11-skills)                       | `pnpm ch11` | or offline |
+| 12      | [That’s not your order](https://www.phillippbertram.de/en/blog/agent-permissions-and-prompt-injection)  | [`12-security`](typescript/12-security)                   | `pnpm ch12` | or offline |
+| 13      | [Ada gets her chat window](https://www.phillippbertram.de/en/blog/agent-chat-ui-and-streaming)          | [`13-chat-window`](typescript/13-chat-window)             | `pnpm ch13` | or offline |
 
 ### One chat for all of them
 
-From chapter 5 on, [`chat/`](chat) wraps the agent of any chapter in the same conversation in the terminal: `pnpm chat 07` talks to the agent of chapter 7, `pnpm chat 09 --offline` needs no key. What the agent can do grows with the chapter, the chat around it stays the same.
+From chapter 5 on, [`chat/`](chat) wraps the agent of any chapter in the same conversation in the terminal: `pnpm chat 07` talks to the agent of chapter 7, `pnpm chat 09 --offline` needs no key. What the agent can do grows with the chapter, the chat around it stays the same. From chapter 8 on the conversation is kept in a file, and `--keep` or `--compact` send a long one shorter.
 
 ### The second half by hand
 
@@ -74,16 +74,17 @@ The Agents SDK sends a trace of every run to OpenAI unless you turn that off. Th
 
 Demos that the articles mention but that are not chapters of their own:
 
-| Folder                                                 | Run                   | What it shows                                                                                                            |
-| ------------------------------------------------------ | --------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| [`extras/knowledge-cutoff`](extras/knowledge-cutoff)   | `pnpm extra:cutoff`   | The same question twice: from the model's training alone, and with the built-in web search tool.                         |
-| [`extras/conversation`](extras/conversation)           | `pnpm extra:chat`     | A follow-up question with and without the earlier messages: a model keeps nothing between two requests.                  |
-| [`extras/sdk-chat`](extras/sdk-chat)                   | `pnpm extra:sdk-chat` | Chapter 5 as a chat in the terminal: each message is one run, and `result.history` carries the conversation to the next. |
-| [`extras/paste-everything`](extras/paste-everything)   | `pnpm extra:paste`    | Chapter 2 with too much or too little in the request: a whole order table, no date, other customers.                     |
-| [`extras/workflow-vs-agent`](extras/workflow-vs-agent) | `pnpm extra:workflow` | The same task twice: once the code decides the steps (workflow), once the model decides (agent).                         |
-| [`extras/harness-by-hand`](extras/harness-by-hand)     | `pnpm extra:harness`  | Chapters 5 to 9 without a library: a small harness with limits, approval, saved runs, tests and an eval.                 |
+| Folder                                                 | Run                     | What it shows                                                                                                            |
+| ------------------------------------------------------ | ----------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| [`extras/knowledge-cutoff`](extras/knowledge-cutoff)   | `pnpm extra:cutoff`     | The same question twice: from the model's training alone, and with the built-in web search tool.                         |
+| [`extras/conversation`](extras/conversation)           | `pnpm extra:chat`       | A follow-up question with and without the earlier messages: a model keeps nothing between two requests.                  |
+| [`extras/sdk-chat`](extras/sdk-chat)                   | `pnpm extra:sdk-chat`   | Chapter 5 as a chat in the terminal: each message is one run, and `result.history` carries the conversation to the next. |
+| [`extras/structured-output`](extras/structured-output) | `pnpm extra:structured` | Chapter 9: an answer for code. Each message comes back as fields with a schema, not as free text.                        |
+| [`extras/paste-everything`](extras/paste-everything)   | `pnpm extra:paste`      | Chapter 2 with too much or too little in the request: a whole order table, no date, other customers.                     |
+| [`extras/workflow-vs-agent`](extras/workflow-vs-agent) | `pnpm extra:workflow`   | The same task twice: once the code decides the steps (workflow), once the model decides (agent).                         |
+| [`extras/harness-by-hand`](extras/harness-by-hand)     | `pnpm extra:harness`    | Chapters 5 to 9 without a library: a small harness with limits, approval, saved runs, tests and an eval.                 |
 
-Every demo with a command needs an API key, except `extras/harness-by-hand` with `--offline`. The web search is billed per call.
+Every demo with a command needs an API key, except `extras/harness-by-hand` and `extras/structured-output` with `--offline`. The web search is billed per call.
 
 ## Keeping the chapters honest
 

@@ -1,0 +1,10 @@
+Chapter 09: traces and tests (offline, a script plays the model)
+
+Run cancelOrder({"id":"A-1077"})? approve
+  → cancelOrder({"id":"A-1077"})
+  ← {"cancelled":true,"id":"A-1077"}
+
+Assistant: No, order A-1077 had not shipped yet. It is now cancelled, free of charge.
+(4 requests, 0 input tokens, 8 items)
+
+Saved in chat/sessions/09-ada-offline.json.

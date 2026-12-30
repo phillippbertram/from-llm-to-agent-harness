@@ -9,7 +9,7 @@ export const createAgent = (model: string | Model, shop: MCPServer) =>
     name: 'Shop assistant',
     instructions,
     model,
-    // The lookups come from the server. The SDK asks it for its tools when a run starts.
+    // The lookups come from the server. The SDK asks it for its tools before every turn.
     mcpServers: [shop],
     // The same strict schemas as before, so the model keeps to the arguments a tool expects.
     mcpConfig: { convertSchemasToStrict: true },

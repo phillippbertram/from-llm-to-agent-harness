@@ -73,7 +73,10 @@ agent.on('agent_tool_end', (_context, _tool, result) => console.log(`  ← ${pla
 // Messages given on the command line are sent one after the other, so a conversation can be
 // repeated. Without any, the program asks at the keyboard until an empty line.
 const terminal = createInterface({ input: process.stdin, output: process.stdout });
-const typed = scripted.length === 0;
+// A decision flag answers an open question without a keyboard, so such a start does not go on
+// to ask for messages either: `pnpm chat 08 --approve` answers, prints and ends.
+const answered = ['--approve', '--reject', '--later'].some((flag) => args.includes(flag));
+const typed = scripted.length === 0 && !answered;
 // Lines are read one by one, also when they arrive all at once through a pipe. When the input
 // ends (Ctrl+D), an open question counts as an empty line.
 const lines = terminal[Symbol.asyncIterator]();

@@ -1,6 +1,6 @@
 # 09 · Today, a script plays the model
 
-Chapter 9 of the series, article: [Today, a script plays the model](https://www.phillippbertram.de/en/blog/a-script-plays-the-model).
+Chapter 9 of the series, article: [Today, a script plays the model](https://www.phillippbertram.de/en/blog/agent-traces-tests-and-evals).
 
 Three ways to know what the agent does. A trace shows every step of one run. A script in place of the model makes any run repeatable, so tests can check our own code offline. An eval asks a real model real questions and checks the run.
 

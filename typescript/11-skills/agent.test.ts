@@ -58,7 +58,10 @@ test('scenario bad-arguments: no broken call reaches a tool, and the turn limit 
   // Broken JSON fails before that, in the SDK.
   assert.match(results(result)[0], /Invalid arguments for tool getOrder.*expected string/);
   assert.match(results(result)[1], /Invalid arguments for tool getOrder/);
-  assert.match(results(result)[2], /valid JSON/);
+  assert.equal(
+    results(result)[2],
+    'An error occurred while parsing tool arguments. Please try again with valid JSON.',
+  );
   assert.equal(result.finalOutput, SORRY);
 });
 
@@ -72,7 +75,7 @@ test('scenario endless: the run stops at the turn limit, with a reason and an an
 
 test('scenario unknown-tool: a tool that does not exist comes back as an error', async () => {
   const result = await start(scenarios['unknown-tool']);
-  assert.match(results(result)[0], /not found/);
+  assert.equal(results(result)[0], "Tool 'findOrder' not found.");
   assert.equal(results(result)[1].id, 'A-1042');
 });
 

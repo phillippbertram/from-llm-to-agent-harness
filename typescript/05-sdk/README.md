@@ -1,6 +1,6 @@
 # 05 · Somebody already wrote this loop
 
-Chapter 5 of the series, article: [Somebody already wrote this loop](https://www.phillippbertram.de/en/blog/the-same-agent-with-an-sdk).
+Chapter 5 of the series, article: [Somebody already wrote this loop](https://www.phillippbertram.de/en/blog/agent-harness-and-sdk).
 
 The agent of chapter 4 again, built with the OpenAI Agents SDK for TypeScript (`@openai/agents`). An `Agent` holds the instructions, the model and the tools, `tool()` describes a tool with a zod schema, and `run()` is the loop. From here on every chapter builds on the SDK.
 

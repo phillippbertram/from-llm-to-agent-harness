@@ -1,6 +1,6 @@
 # 11 · It’s in the binder
 
-Chapter 11 of the series, article: [It’s in the binder](https://www.phillippbertram.de/en/blog/agent-skills-instructions-on-demand).
+Chapter 11 of the series, article: [It’s in the binder](https://www.phillippbertram.de/en/blog/agent-skills).
 
 The shop writes its procedures down as skills: one folder per procedure with a `SKILL.md` file, in the [Agent Skills](https://agentskills.io) format. The assistant always sees the name and the description of each skill. It loads the procedure itself with the tool `activateSkill` when a request calls for it.
 

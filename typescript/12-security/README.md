@@ -1,6 +1,6 @@
 # 12 · That’s not your order
 
-Chapter 12 of the series, article: [That’s not your order](https://www.phillippbertram.de/en/blog/agent-security-permissions-and-prompt-injection).
+Chapter 12 of the series, article: [That’s not your order](https://www.phillippbertram.de/en/blog/agent-permissions-and-prompt-injection).
 
 The shop gets a second customer, Grace, and both share one order table. Who is asking comes from the login, not from the chat: the run carries the signed-in customer as its context, and the server only shows the orders of the customer it was started for. An order of someone else looks like one that does not exist. A paused run can only be decided by the customer who started it. The chapter also puts an instruction into the carrier's scan text and shows what still holds when a model follows it.
 

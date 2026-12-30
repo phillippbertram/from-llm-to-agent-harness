@@ -1,6 +1,6 @@
-# 06 · Errors go back to the model
+# 06 · Return to sender
 
-Chapter 6 of the series, article: [Errors go back to the model](https://www.phillippbertram.de/en/blog/tool-errors-go-back-to-the-model).
+Chapter 6 of the series, article: [Return to sender](https://www.phillippbertram.de/en/blog/agent-tool-errors-and-turn-limits).
 
 What happens when a tool call fails, and when a run does not end. An unknown order comes back as an error that names the valid ids. A tool that throws tells the model what to do next and keeps the raw error in our log. A slow tool gets a timeout, a made-up tool comes back as an error, and a run that uses up its turns ends with an answer instead of an exception.
 

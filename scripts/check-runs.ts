@@ -90,6 +90,12 @@ const chat: Run[] = [
     args: ['09', '--offline', '--approve', 'Where is my order A-1042?'],
     before: [['09', '--offline', '--new', cancel, '--later']],
   },
+  // Only the answer to the open question, no further message: the chat answers and ends.
+  {
+    name: 'answer-only',
+    args: ['09', '--offline', '--approve'],
+    before: [['09', '--offline', '--new', cancel, '--later']],
+  },
   // Chapter 8: a conversation sent shorter. The last turn only, or a summary of the older ones.
   { name: 'trim', args: ['09', '--offline', '--new', '--keep', '1', ...again] },
   { name: 'compact', args: ['09', '--offline', '--new', '--compact', '1', ...again] },

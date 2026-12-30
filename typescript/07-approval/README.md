@@ -1,6 +1,6 @@
 # 07 · Did you mean to cancel that?
 
-Chapter 7 of the series, article: [Did you mean to cancel that?](https://www.phillippbertram.de/en/blog/agent-actions-wait-for-approval).
+Chapter 7 of the series, article: [Did you mean to cancel that?](https://www.phillippbertram.de/en/blog/human-approval-for-agent-actions).
 
 The assistant gets a tool that changes something: `cancelOrder`. The shop's rule is code in the tool, and a person has to say yes before the tool runs. The run comes back with an interruption, the program asks at a prompt and continues the run with the answer.
 
