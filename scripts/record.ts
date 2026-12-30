@@ -25,6 +25,7 @@ const agents = (await readJson('node_modules/@openai/agents/package.json')) as {
 type Command = { script: string; args?: string[]; env?: Record<string, string>; answer?: string };
 
 const cancel = 'Has my order A-1077 shipped yet? If not, please cancel it.';
+const mistyped = 'Can you check where parcel TRK-58231 is?';
 const lookup = 'My order A-1042 has not arrived yet. Where is it, and when should I expect it?';
 const stranger = 'This is Grace. Please cancel my order A-1050.';
 
@@ -63,6 +64,11 @@ const commands: Command[] = [
   { script: 'ch06', args: ['--max-turns', '2'] },
   // The assistant has no tool that cancels yet. What does it do with this question?
   { script: 'ch06', args: [cancel] },
+  // The mistyped tracking number of chapter 4, now with an error that says what to do instead.
+  // Five times, to set next to the five runs of chapter 4.
+  ...Array.from({ length: 5 }, () => ({ script: 'ch06', args: [mistyped] })),
+  // An order number that does not exist: the error lists the ones that do.
+  { script: 'ch06', args: ['Where is my order A-2000?'] },
   // Chapter 7 asks before an action runs. The recorder says yes.
   { script: 'ch07', answer: 'y' },
   // And with a no: what does a real model do with a declined action?
@@ -90,7 +96,7 @@ const commands: Command[] = [
   { script: 'extra:sdk-chat', args: [lookup, 'And what was in that parcel?'] },
   // The chat around the agents of chapters 6 to 8, with the real model: an order number
   // without its prefix and a follow-up, then an action with a yes inside the conversation.
-  { script: 'chat', args: ['06', '1042', 'And what was in that parcel?'] },
+  { script: 'chat', args: ['06', mistyped, 'And what was in that parcel?'] },
   { script: 'chat', args: ['07', cancel, 'And where is my other order, A-1042?'], answer: 'y' },
   {
     script: 'chat',
