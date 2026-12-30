@@ -27,6 +27,13 @@ const text = (item: AgentInputItem) =>
       : JSON.stringify(item.content)
     : undefined;
 
+// A script cannot summarise. It keeps what the customer wrote, word for word, and nothing a
+// tool returned.
+export async function scriptSummary(items: AgentInputItem[]) {
+  const said = items.map(text).filter((message) => message !== undefined);
+  return `The customer wrote: ${said.map((message) => `“${message}”`).join(' ')}`;
+}
+
 export function chatModel(scenarios: Record<string, Step[]>) {
   const model = new ScriptedModel();
   const next = modelResponder(({ request }) => {

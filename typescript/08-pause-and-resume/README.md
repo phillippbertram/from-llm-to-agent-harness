@@ -1,6 +1,6 @@
-# 08 · Ada can wait. The process can exit.
+# 08 · We’ll hold that for you
 
-Chapter 8 of the series, article: [Ada can wait. The process can exit.](https://www.phillippbertram.de/en/blog/pause-and-resume-an-agent-run).
+Chapter 8 of the series, article: [We’ll hold that for you](https://www.phillippbertram.de/en/blog/agent-state-and-long-conversations).
 
 A run that waits for a decision is saved as a file, and the process ends. A second process loads the file, records the yes or the no and continues the run.
 
@@ -25,6 +25,16 @@ pnpm ch08 --resume demo --approve
 ```
 
 Continues the run in a new process. `--reject` says no instead.
+
+## The conversation
+
+The second half of the chapter is about a conversation that keeps growing. A conversation lives in the chat, so that code is in [`chat/history.ts`](../../chat/history.ts).
+
+```bash
+pnpm chat 08 --new --keep 2
+```
+
+Sends only the last two turns with each message and prints how many items went out. `--compact 2` replaces the older turns by a summary instead, which costs a request of its own.
 
 ## What changed
 

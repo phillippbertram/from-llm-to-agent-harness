@@ -80,6 +80,7 @@ const byHand: Run[] = [
 // The chat around the agents (chat/): one conversation per chapter that has something new to
 // show. Messages on the command line are sent in order, --new forgets the saved conversation.
 const cancel = 'Please cancel A-1077';
+const again = ['Where is my order A-1042?', '1042', 'Where is my order A-1042?'];
 const chat: Run[] = [
   { name: 'follow-up', args: ['09', '--offline', '--new', 'Where is my order A-1042?', '1042'] },
   { name: 'approve', args: ['09', '--offline', '--new', cancel, '--approve'] },
@@ -89,6 +90,9 @@ const chat: Run[] = [
     args: ['09', '--offline', '--approve', 'Where is my order A-1042?'],
     before: [['09', '--offline', '--new', cancel, '--later']],
   },
+  // Chapter 8: a conversation sent shorter. The last turn only, or a summary of the older ones.
+  { name: 'trim', args: ['09', '--offline', '--new', '--keep', '1', ...again] },
+  { name: 'compact', args: ['09', '--offline', '--new', '--compact', '1', ...again] },
   { name: 'mcp', args: ['10', '--offline', '--new', 'Where is my order A-1042?'] },
   { name: 'skill', args: ['11', '--offline', '--new', cancel, '--reject'] },
   { name: 'grace', args: ['12', '--offline', '--new', '--as', 'grace', cancel, '--approve'] },

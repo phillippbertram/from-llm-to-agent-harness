@@ -1,7 +1,8 @@
 import { createInterface } from 'node:readline/promises';
 import { run, RunState, type AgentInputItem, type RunResult } from '@openai/agents';
 import { chapters } from './chapters.ts';
-import { chatModel } from './offline.ts';
+import { compact, summarizer, trim } from './history.ts';
+import { chatModel, scriptSummary } from './offline.ts';
 import { sessionFile } from './session.ts';
 
 // One chat for every chapter from 5 on: `pnpm chat 07` talks to the agent of chapter 7.
@@ -12,9 +13,11 @@ import { sessionFile } from './session.ts';
 //   pnpm chat 09 --offline            a script plays the model (chapter 9 and later)
 //   pnpm chat 12 --as grace           signed in as another customer (chapter 12)
 //   pnpm chat 08 --new                forget the saved conversation (chapter 8 and later)
+//   pnpm chat 08 --keep 2             send only the last two turns (chapter 8 and later)
+//   pnpm chat 08 --compact 2          summarise what is older, once there are more than two turns
 const args = process.argv.slice(2);
 const option = (name: string) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
-const values = ['--max-turns', '--as'].map(option);
+const values = ['--max-turns', '--as', '--keep', '--compact'].map(option);
 const [number = '', ...scripted] = args.filter(
   (arg) => !arg.startsWith('--') && !values.includes(arg),
 );
@@ -32,6 +35,14 @@ const chapter = number.padStart(2, '0');
 const offline = args.includes('--offline');
 if (offline && chapter < '09') {
   console.error('--offline needs the agent of chapter 9 or later.');
+  process.exit(1);
+}
+
+// A long conversation can be sent shorter: the last turns only, or a summary of the older ones.
+const keep = Number(option('--keep') ?? 0);
+const compactAfter = Number(option('--compact') ?? 0);
+if ((keep || compactAfter) && chapter < '08') {
+  console.error('--keep and --compact need the chat of chapter 8 or later.');
   process.exit(1);
 }
 
@@ -86,6 +97,21 @@ const saved = await session?.load();
 // said so far, with the tool calls and their results.
 let history: AgentInputItem[] = saved?.history ?? [];
 
+// With --keep the file holds everything and a run gets the last turns only. `unsent` is how
+// many items at the start of the history the current run did not get.
+const sent = () => (keep ? trim(history, keep) : history);
+let unsent = saved?.unsent ?? history.length - sent().length;
+// With --compact the older turns are gone for good: a summary takes their place in the file.
+const summarize = offline ? scriptSummary : summarizer(agent.model);
+async function shorten() {
+  const before = history.length;
+  history = await compact(history, compactAfter, summarize);
+  if (history.length === before) return;
+  const [summary] = history;
+  const words = 'content' in summary ? summary.content : '';
+  console.log(`  (${before - history.length + 1} items became one. ${words})`);
+}
+
 async function leave(note?: string): Promise<never> {
   if (note) console.log(note);
   terminal.close();
@@ -120,13 +146,14 @@ async function decide(state: Run['state']): Promise<Run> {
 // the question is asked. Whoever closes the window at that point loses nothing.
 async function settle(result: Run): Promise<Run> {
   if (!result.interruptions.length) return result;
-  await session?.save({ history, paused: result.state.toString() });
+  await session?.save({ history, paused: result.state.toString(), ...(unsent && { unsent }) });
   return decide(result.state);
 }
 
 function report(result: Run) {
-  // The run hands the list back, longer by its own calls, results and answer.
-  history = result.history;
+  // The run hands the list back, longer by its own calls, results and answer. What it did not
+  // get stays in front.
+  history = [...history.slice(0, unsent), ...result.history];
   const { requests, inputTokens } = result.state.usage;
   console.log(`\nAssistant: ${result.finalOutput}`);
   console.log(
@@ -146,8 +173,14 @@ if (saved?.paused) {
 }
 
 for (let message = await nextMessage(); message; message = await nextMessage()) {
-  // The new message goes to the end of the history, and the whole list is the input of the run.
-  const input: AgentInputItem[] = [...history, { role: 'user', content: message }];
+  // The new message goes to the end of the list, and the list is the input of the run: all of
+  // the history, or what --keep and --compact leave of it.
+  if (compactAfter) await shorten();
+  unsent = history.length - sent().length;
+  const input: AgentInputItem[] = [...sent(), { role: 'user', content: message }];
+  if (keep || compactAfter) {
+    console.log(`  (sent ${input.length} of ${history.length + 1} items)`);
+  }
   await report(await settle(await run(agent, input, options)));
 }
 

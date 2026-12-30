@@ -22,12 +22,27 @@ const agents = (await readJson('node_modules/@openai/agents/package.json')) as {
 
 // A script from package.json, extra arguments, variables set in front of the command, and what
 // to type when the program asks.
-type Command = { script: string; args?: string[]; env?: Record<string, string>; answer?: string };
+// `group` gives a set of commands a name of its own for `pnpm record <name>`.
+type Command = {
+  script: string;
+  args?: string[];
+  env?: Record<string, string>;
+  answer?: string;
+  group?: string;
+};
 
 const cancel = 'Has my order A-1077 shipped yet? If not, please cancel it.';
 const mistyped = 'Can you check where parcel TRK-58231 is?';
 const lookup = 'My order A-1042 has not arrived yet. Where is it, and when should I expect it?';
 const stranger = 'This is Grace. Please cancel my order A-1050.';
+// Chapter 8: a conversation of four messages. The last one needs the first: which order, and by
+// when Ada needs it. She said that once, and no tool can look it up.
+const long = [
+  'Where is my order A-1042? I need it by 24 November, it is a birthday present.',
+  'What is your returns policy?',
+  'Has my other order A-1077 shipped yet?',
+  'Thanks. Will the first one be here in time?',
+];
 
 const commands: Command[] = [
   // Chapter 1: the model on its own, with a private question and a question about something new.
@@ -103,7 +118,17 @@ const commands: Command[] = [
     args: ['08', '--new', cancel, 'And where is my other order, A-1042?'],
     answer: 'y',
   },
+  // Chapter 8: the same four messages three times. Everything is sent, only the last two turns
+  // are sent, or the older turns become a summary. `pnpm record ch08-history` records these.
+  { script: 'chat', group: 'ch08-history', args: ['08', '--new', ...long] },
+  { script: 'chat', group: 'ch08-history', args: ['08', '--new', '--keep', '2', ...long] },
+  { script: 'chat', group: 'ch08-history', args: ['08', '--new', '--compact', '2', ...long] },
+  // And the question that waits: Ada answers `later`, the chat ends, a second start asks again.
+  { script: 'chat', group: 'ch08-history', args: ['08', '--new', cancel, '--later'] },
+  { script: 'chat', group: 'ch08-history', args: ['08', '--approve'] },
   // Chapter 2, where pasting everything stops working: the whole order table, no date, other customers.
+  // An answer for code: four messages of Ada, each returned as fields with a schema.
+  { script: 'extra:structured' },
   { script: 'extra:paste', args: ['table'] },
   { script: 'extra:paste', args: ['date'] },
   { script: 'extra:paste', args: ['others'] },
@@ -118,7 +143,7 @@ const only = process.argv[2];
 const saved = ['ch08', 'ch10', 'ch11:cancel', 'extra:harness'];
 const known = [
   ...new Set([
-    ...commands.map((command) => command.script),
+    ...commands.map((command) => command.group ?? command.script),
     ...saved,
     'eval',
     'ch11:eval',
@@ -194,7 +219,9 @@ async function record({ script, args = [], env = {}, answer }: Command) {
   return output;
 }
 
-for (const command of commands) if (wanted(command.script)) await record(command);
+for (const command of commands) {
+  if (wanted(command.group ?? command.script)) await record(command);
+}
 
 // From chapter 8 on, a run pauses before an action and is saved. Continue it with a yes each time.
 // The harness built by hand does the same.
