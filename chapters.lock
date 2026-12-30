@@ -69,7 +69,7 @@
   = setup.ts
   = shop.ts
   = store.ts
-  ~ tools.ts  +44 -57
+  ~ tools.ts  +45 -57
   ~ trace.ts  +2 -0
 11-skills
   = .gitignore

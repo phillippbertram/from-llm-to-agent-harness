@@ -32,8 +32,8 @@ async function ask(shop: MCPServer, name: string, args: Record<string, unknown>)
 }
 
 // What the model is told when a call fails before or inside `execute`. Without this function
-// the SDK sends "An error occurred while running the tool. Please try again.", which does not
-// say what to change.
+// the SDK sends "An error occurred while running the tool.", which does not say what to
+// change.
 function failure(_context: unknown, error: unknown) {
   // The model sent arguments that do not fit the schema: `execute` never ran.
   if (error instanceof ModelBehaviorError) {
@@ -44,9 +44,10 @@ function failure(_context: unknown, error: unknown) {
   return 'The service behind this tool does not answer right now. Do not call it again. Tell the customer what you could not look up and offer to pass the question on to the support team.';
 }
 
-// The action stays a tool of this program. The SDK has no approval setting for a tool that
-// comes from an MCP server, and the question to the customer belongs to the program that talks
-// to her. The cancellation itself, with the shop's rule, runs in the server.
+// The action stays a tool of this program. The question to the customer belongs to the program
+// that talks to her, and whether to ask depends on the order: the SDK's own approval setting
+// for tools of an MCP server (`mcpConfig.toolNeedsApproval`) sees the tool, not its arguments.
+// The cancellation itself, with the shop's rule, runs in the server.
 export const cancelOrder = (shop: MCPServer) =>
   tool({
     name: 'cancelOrder',

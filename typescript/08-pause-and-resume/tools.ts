@@ -13,8 +13,8 @@ function askCarrier(trackingId: string) {
 }
 
 // What the model is told when a call fails before or inside `execute`. Without this function
-// the SDK sends "An error occurred while running the tool. Please try again.", which does not
-// say what to change.
+// the SDK sends "An error occurred while running the tool.", which does not say what to
+// change.
 function failure(_context: unknown, error: unknown) {
   // The model sent arguments that do not fit the schema: `execute` never ran.
   if (error instanceof ModelBehaviorError) {

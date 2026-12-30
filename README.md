@@ -66,7 +66,7 @@ Chapters 1 to 8 and every run with the real model need an OpenAI API key:
 cp .env.example .env
 ```
 
-Then add your `OPENAI_API_KEY` to `.env`. Chapters 1 to 4 use the `openai` package (`^7.60.0`) and its Responses API. Chapters 5 to 13 use the OpenAI Agents SDK (`@openai/agents` 0.21, with `zod` for its schemas), and chapter 10 adds `@modelcontextprotocol/server` 2.4 for the server. The default model is `gpt-6.2-sol`; set `MODEL` in `.env` to try another one. Answers differ from run to run.
+Then add your `OPENAI_API_KEY` to `.env`. Chapters 1 to 4 use the `openai` package (`^7.60.0`) and its Responses API. Chapters 5 to 13 use the OpenAI Agents SDK (`@openai/agents` 0.25, with `zod` for its schemas), and chapter 10 adds `@modelcontextprotocol/server` 2.4 for the server. The default model is `gpt-6.2-sol`; set `MODEL` in `.env` to try another one. Answers differ from run to run.
 
 The Agents SDK sends a trace of every run to OpenAI unless you turn that off. The chapters turn it off in `setup.ts`. Chapter 9 prints a trace in the terminal instead.
 
