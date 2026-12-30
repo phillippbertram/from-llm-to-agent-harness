@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { rm } from 'node:fs/promises';
+import { mkdir, rm } from 'node:fs/promises';
 import { after, before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { load } from './store.ts';
 
 // The endpoint as a chat window meets it: a real server process, a script as the model, and
 // requests in the format a window of the AI SDK sends. No API key, no cost.
@@ -83,6 +84,9 @@ test('an action stops the stream with a question, and a yes continues the run', 
   assert.ok(request, 'the stream ends with an approval request');
   assert.equal(text(asked), '');
 
+  // No delay or retry. By the time the window can answer, the run must be on disk.
+  assert.ok(await load('yes', 'ada'));
+
   // A new message does not make the question go away.
   assert.equal(await send('yes', user('Never mind.')), 409);
 
@@ -107,4 +111,13 @@ test('a no goes back to the model as the result of the call', async () => {
     decision(request.toolCallId, request.approvalId, false),
   )) as Chunk[];
   assert.match(text(done), /was not approved/);
+});
+
+test('a failed save sends an error instead of offering a decision we cannot resume', async () => {
+  // A directory in place of the run file makes the write fail even on a fast disk.
+  await mkdir(new URL('blocked.json/', runs), { recursive: true });
+  const chunks = (await send('blocked', user('Please cancel A-1077'))) as Chunk[];
+  assert.ok(chunks.some((chunk) => chunk.type === 'tool-input-available'));
+  assert.ok(!chunks.some((chunk) => chunk.type === 'tool-approval-request'));
+  assert.equal(chunks.at(-1)?.type, 'error');
 });

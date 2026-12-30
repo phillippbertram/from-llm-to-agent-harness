@@ -117,7 +117,7 @@ async function chat(request: Request): Promise<Response> {
   const result = await run(agent, input, { ...options, stream: true });
 
   // When the run is over: keep its history, or save it if it stopped at an action.
-  result.completed
+  const saved = result.completed
     .then(async () => {
       if (result.interruptions.length) {
         await save(id, { customerId: session.customerId, state: result.state.toString() });
@@ -125,8 +125,12 @@ async function chat(request: Request): Promise<Response> {
       } else {
         conversations.set(id, result.history);
       }
+      return true;
     })
-    .catch((error) => console.error(error));
+    .catch((error) => {
+      console.error(error);
+      return false;
+    });
 
   // The adapter turns the SDK's events into the stream format chat interfaces of the AI SDK
   // read: text deltas, tool calls, tool results, approval requests.
@@ -135,7 +139,15 @@ async function chat(request: Request): Promise<Response> {
   // The way back from a decision is ours. The continued run reports the result of a call that
   // the window saw in an earlier stream, so we name the call again right after the start.
   const replay = new TransformStream<UIMessageChunk, UIMessageChunk>({
-    transform(chunk, controller) {
+    async transform(chunk, controller) {
+      // The window can answer as soon as it sees the question, even before the stream ends.
+      if (chunk.type === 'tool-approval-request' || chunk.type === 'finish') {
+        if (!(await saved)) {
+          controller.enqueue({ type: 'error', errorText: 'Could not save this run.' });
+          controller.terminate();
+          return;
+        }
+      }
       controller.enqueue(chunk);
       if (chunk.type === 'start') decided.forEach((call) => controller.enqueue(call));
     },

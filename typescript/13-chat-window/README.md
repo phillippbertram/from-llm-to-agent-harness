@@ -18,7 +18,9 @@ Starts the endpoint at `http://localhost:8787/chat`. A script plays the model, w
 curl -N localhost:8787/chat -d '{"id":"demo","messages":[{"id":"1","role":"user","parts":[{"type":"text","text":"Where is my order A-1042?"}]}]}'
 ```
 
-The raw stream: one event per line, for every tool call, every result and every piece of text.
+The stream carries each tool call, result and piece of text as it happens.
+
+Try changing the message to `Please cancel A-1077`. The endpoint saves the paused run before it sends the approval request, so the window can answer immediately. A new message with the same chat ID gets HTTP 409 until you decide. If the save fails, the stream sends an error instead of a question.
 
 ```bash
 pnpm ch13:tui
